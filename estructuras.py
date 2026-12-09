@@ -58,3 +58,31 @@ class ListaDoble:
         self.ultimo = nuevo
         self.n += 1
         return nuevo
+
+    def insertar_despues(self, nodo, dato):
+        """Inserta dato justo después de nodo y devuelve el nodo creado.
+
+        Casos:
+          - nodo es None y la lista está vacía: inserta como único elemento.
+          - nodo es el último: el nuevo nodo pasa a ser el último.
+          - nodo está en medio: el nuevo queda entre nodo y nodo.sig.
+
+        Precondición: nodo pertenece a esta lista, o (nodo is None y es_vacia()).
+        Postcondición: len(lista) aumenta en 1 y el nuevo nodo queda en posición correcta.
+        Complejidad temporal: O(1). Mejor y peor caso coinciden.
+        """
+        if self.es_vacia() and nodo is None:
+            # Caso especial: insertar en lista vacía.
+            return self.insertar_final(dato)
+        if nodo is None:
+            raise ValueError("nodo no puede ser None en una lista no vacía")
+        nuevo = Nodo(dato)
+        nuevo.ant = nodo
+        nuevo.sig = nodo.sig
+        if nodo.sig is None:
+            self.ultimo = nuevo
+        else:
+            nodo.sig.ant = nuevo
+        nodo.sig = nuevo
+        self.n += 1
+        return nuevo
