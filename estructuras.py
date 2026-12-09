@@ -42,3 +42,19 @@ class ListaDoble:
         Complejidad temporal: O(1).
         """
         return self.n
+
+    def insertar_final(self, dato):
+        """Añade dato al final de la lista y devuelve el nodo creado.
+        Precondición: ninguna (funciona también en lista vacía).
+        Complejidad temporal: O(1). Accede directamente a self.ultimo.
+        """
+        nuevo = Nodo(dato)
+        nuevo.ant = self.ultimo
+        if self.ultimo is None:
+            # Lista vacía: el nuevo nodo es también el primero.
+            self.primero = nuevo
+        else:
+            self.ultimo.sig = nuevo
+        self.ultimo = nuevo
+        self.n += 1
+        return nuevo
