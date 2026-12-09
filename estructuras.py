@@ -30,3 +30,15 @@ class ListaDoble:
         self.primero = None
         self.ultimo = None
         self.n = 0        # número de elementos
+
+    def es_vacia(self):
+        """Devuelve True si la lista no tiene elementos.
+        Complejidad temporal: O(1).
+        """
+        return self.n == 0
+
+    def __len__(self):
+        """Devuelve el número de elementos.
+        Complejidad temporal: O(1).
+        """
+        return self.n
