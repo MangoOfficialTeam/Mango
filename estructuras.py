@@ -77,12 +77,17 @@ class ListaDoble:
         if nodo is None:
             raise ValueError("nodo no puede ser None en una lista no vacía")
         nuevo = Nodo(dato)
-        nuevo.ant = nodo
-        nuevo.sig = nodo.sig
+        # Orden de asignaciones: primero enlazamos el nuevo nodo hacia sus vecinos
+        # (pasos 1 y 2), luego actualizamos los vecinos para que apunten al nuevo
+        # (pasos 3 y 4). Así no perdemos ninguna referencia durante el proceso.
+        nuevo.ant = nodo              # 1. el nuevo apunta al nodo de la izquierda
+        nuevo.sig = nodo.sig          # 2. guardamos nodo.sig ANTES de modificarlo
         if nodo.sig is None:
-            self.ultimo = nuevo
+            # Nodo era el último; el nuevo pasa a ser el último.
+            self.ultimo = nuevo       # 3a.
         else:
-            nodo.sig.ant = nuevo
-        nodo.sig = nuevo
+            # Hay un nodo a la derecha; lo enlazamos con el nuevo.
+            nodo.sig.ant = nuevo      # 3b.
+        nodo.sig = nuevo              # 4. ahora sí actualizamos nodo.sig
         self.n += 1
         return nuevo
