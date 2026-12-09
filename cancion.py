@@ -16,3 +16,16 @@ class Cancion:
         self.titulo = titulo
         self.artista = artista
         self.duracion = duracion  # en segundos
+
+    def __str__(self):
+        """Devuelve la canción con el formato 'id titulo - artista (m:ss)'."""
+        return f"{self.id} {self.titulo} - {self.artista} ({self._formato_duracion()})"
+
+    def _formato_duracion(self):
+        """Convierte los segundos en m:ss, o h:mm:ss si dura más de una hora."""
+        horas = self.duracion // 3600
+        minutos = (self.duracion % 3600) // 60
+        segundos = self.duracion % 60
+        if horas > 0:
+            return f"{horas}:{minutos:02d}:{segundos:02d}"
+        return f"{minutos}:{segundos:02d}"
