@@ -12,3 +12,21 @@ class Nodo:
         self.dato = dato
         self.ant = None   # nodo anterior en la lista
         self.sig = None   # nodo siguiente en la lista
+
+
+class ListaDoble:
+    """Lista doblemente enlazada sin cabecera ni circularidad.
+
+    Implementa el TAD ListaReproduccion con nodos enlazados propios.
+    No usa list, dict ni deque para guardar los elementos.
+
+    Atributos:
+        primero -- referencia al primer nodo (None si la lista está vacía)
+        ultimo  -- referencia al último nodo (None si la lista está vacía)
+        n       -- número de elementos
+    """
+
+    def __init__(self):
+        self.primero = None
+        self.ultimo = None
+        self.n = 0        # número de elementos
