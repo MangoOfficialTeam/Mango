@@ -40,6 +40,43 @@ class PruebasListaDoble(unittest.TestCase):
         self.assertIsNone(b.sig)
         self.assertEqual(len(lista), 2)
 
+    # --- insertar_despues ---
+
+    def test_insertar_despues_en_lista_vacia(self):
+        lista = ListaDoble()
+        nodo = lista.insertar_despues(None, "a")
+        self.assertIs(lista.primero, nodo)
+        self.assertIs(lista.ultimo, nodo)
+        self.assertIsNone(nodo.ant)
+        self.assertIsNone(nodo.sig)
+        self.assertEqual(len(lista), 1)
+
+    def test_insertar_despues_tras_ultimo(self):
+        lista = ListaDoble()
+        a = lista.insertar_final("a")
+        b = lista.insertar_despues(a, "b")
+        # b pasa a ser el último; los enlaces apuntan correctamente.
+        self.assertIs(lista.primero, a)
+        self.assertIs(lista.ultimo, b)
+        self.assertIs(a.sig, b)
+        self.assertIs(b.ant, a)
+        self.assertIsNone(b.sig)
+        self.assertEqual(len(lista), 2)
+
+    def test_insertar_despues_en_medio(self):
+        lista = ListaDoble()
+        a = lista.insertar_final("a")
+        c = lista.insertar_final("c")
+        b = lista.insertar_despues(a, "b")
+        # La lista queda a - b - c; primero y ultimo no cambian.
+        self.assertIs(lista.primero, a)
+        self.assertIs(lista.ultimo, c)
+        self.assertIs(a.sig, b)
+        self.assertIs(b.ant, a)
+        self.assertIs(b.sig, c)
+        self.assertIs(c.ant, b)
+        self.assertEqual(len(lista), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
