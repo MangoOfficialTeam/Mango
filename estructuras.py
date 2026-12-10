@@ -45,7 +45,6 @@ class ListaDoble:
 
     def insertar_final(self, dato):
         """Añade dato al final de la lista y devuelve el nodo creado.
-        Precondición: ninguna (funciona también en lista vacía).
         Complejidad temporal: O(1). Accede directamente a self.ultimo.
         """
         nuevo = Nodo(dato)
@@ -60,14 +59,6 @@ class ListaDoble:
 
     def insertar_despues(self, nodo, dato):
         """Inserta dato justo después de nodo y devuelve el nodo creado.
-
-        Casos:
-          - nodo es None y la lista está vacía: inserta como único elemento.
-          - nodo es el último: el nuevo nodo pasa a ser el último.
-          - nodo está en medio: el nuevo queda entre nodo y nodo.sig.
-
-        Precondición: nodo pertenece a esta lista, o (nodo is None y es_vacia()).
-        Postcondición: len(lista) aumenta en 1 y el nuevo nodo queda en posición correcta.
         Complejidad temporal: O(1). Mejor y peor caso coinciden.
         """
         if self.es_vacia() and nodo is None:
@@ -75,27 +66,18 @@ class ListaDoble:
         if nodo is None:
             raise ValueError("nodo no puede ser None en una lista no vacía")
         nuevo = Nodo(dato)
-        nuevo.ant = nodo              # 1. el nuevo apunta al nodo de la izquierda
-        nuevo.sig = nodo.sig          # 2. guardamos nodo.sig ANTES de modificarlo
+        nuevo.ant = nodo
+        nuevo.sig = nodo.sig
         if nodo.sig is None:
-            self.ultimo = nuevo       # 3a.
+            self.ultimo = nuevo
         else:
-            nodo.sig.ant = nuevo      # 3b.
-        nodo.sig = nuevo              # 4. ahora sí actualizamos nodo.sig
+            nodo.sig.ant = nuevo
+        nodo.sig = nuevo
         self.n += 1
         return nuevo
 
     def eliminar(self, nodo):
-        """Elimina nodo de la lista.
-
-        Casos:
-          - Caso 1: único nodo → lista queda vacía.
-          - Caso 2: primer nodo, hay más → el segundo pasa a ser primero.
-          - Caso 3: último nodo, hay más → el penúltimo pasa a ser último.
-          - Caso 4: nodo interior → se puentea entre sus vecinos.
-
-        Precondición: nodo pertenece a esta lista.
-        Complejidad temporal: O(1). Solo se tocan los vecinos directos.
+        """Elimina nodo de la lista. Complejidad temporal: O(1).
         """
         if self.primero is self.ultimo:
             self.primero = None
@@ -115,17 +97,11 @@ class ListaDoble:
 
     def insertar_en(self, i, dato):
         """Inserta dato en la posición i (0-indexado) y devuelve el nodo creado.
-
-        Recorre la lista hasta llegar al nodo en posición i-1 y llama a
-        insertar_despues. Si i == 0 inserta al principio reenlazando primero.
-
-        Precondición: 0 <= i <= len(lista).
-        Complejidad temporal: O(i) — recorre hasta i nodos.
+        Complejidad temporal: O(i).
         """
         if i < 0 or i > self.n:
             raise IndexError(f"índice {i} fuera de rango para lista de {self.n} elementos")
         if i == 0:
-            # Insertar antes del primer nodo (o en lista vacía).
             nuevo = Nodo(dato)
             nuevo.sig = self.primero
             if self.primero is None:
@@ -135,8 +111,36 @@ class ListaDoble:
             self.primero = nuevo
             self.n += 1
             return nuevo
-        # Avanzar hasta el nodo que quedará justo antes del nuevo.
         actual = self.primero
         for _ in range(i - 1):
             actual = actual.sig
         return self.insertar_despues(actual, dato)
+
+    def indice(self, nodo):
+        """Devuelve la posición (0-indexado) de nodo en la lista.
+
+        Recorre desde el principio contando nodos hasta encontrar el buscado.
+        Precondición: nodo pertenece a esta lista.
+        Complejidad temporal: O(n).
+        """
+        actual = self.primero
+        pos = 0
+        while actual is not None:
+            if actual is nodo:
+                return pos
+            actual = actual.sig
+            pos += 1
+        raise ValueError("el nodo no pertenece a esta lista")
+
+    def buscar(self, dato):
+        """Devuelve el primer nodo cuyo dato == dato, o None si no existe.
+
+        Recorre la lista de principio a fin comparando por igualdad (==).
+        Complejidad temporal: O(n).
+        """
+        actual = self.primero
+        while actual is not None:
+            if actual.dato == dato:
+                return actual
+            actual = actual.sig
+        return None
