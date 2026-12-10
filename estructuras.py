@@ -88,24 +88,31 @@ class ListaDoble:
     def eliminar(self, nodo):
         """Elimina nodo de la lista.
 
-        Casos tratados aquí (casos 1 y 2):
-          - Caso 1: la lista tiene un único nodo → la lista queda vacía.
-          - Caso 2: nodo es el primero y hay más nodos → el segundo pasa a ser primero.
+        Casos:
+          - Caso 1: único nodo → lista queda vacía.
+          - Caso 2: primer nodo, hay más → el segundo pasa a ser primero.
+          - Caso 3: último nodo, hay más → el penúltimo pasa a ser último.
+          - Caso 4: nodo interior → se puentea entre sus vecinos.
 
         Precondición: nodo pertenece a esta lista.
         Complejidad temporal: O(1). Solo se tocan los vecinos directos.
         """
         if self.primero is self.ultimo:
-            # Caso 1: único nodo en la lista.
+            # Caso 1: único nodo.
             self.primero = None
             self.ultimo = None
         elif nodo is self.primero:
-            # Caso 2: eliminar el primer nodo (tiene sucesor).
+            # Caso 2: primer nodo.
             self.primero = nodo.sig
             self.primero.ant = None
+        elif nodo is self.ultimo:
+            # Caso 3: último nodo.
+            self.ultimo = nodo.ant
+            self.ultimo.sig = None
         else:
-            # Casos 3 y 4 se implementarán a continuación.
-            raise NotImplementedError("eliminar: caso no implementado todavía")
+            # Caso 4: nodo interior, tiene vecinos a ambos lados.
+            nodo.ant.sig = nodo.sig
+            nodo.sig.ant = nodo.ant
         self.n -= 1
         nodo.ant = None
         nodo.sig = None
