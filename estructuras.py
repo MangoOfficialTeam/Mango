@@ -98,21 +98,45 @@ class ListaDoble:
         Complejidad temporal: O(1). Solo se tocan los vecinos directos.
         """
         if self.primero is self.ultimo:
-            # Caso 1: único nodo.
             self.primero = None
             self.ultimo = None
         elif nodo is self.primero:
-            # Caso 2: primer nodo.
             self.primero = nodo.sig
             self.primero.ant = None
         elif nodo is self.ultimo:
-            # Caso 3: último nodo.
             self.ultimo = nodo.ant
             self.ultimo.sig = None
         else:
-            # Caso 4: nodo interior, tiene vecinos a ambos lados.
             nodo.ant.sig = nodo.sig
             nodo.sig.ant = nodo.ant
         self.n -= 1
         nodo.ant = None
         nodo.sig = None
+
+    def insertar_en(self, i, dato):
+        """Inserta dato en la posición i (0-indexado) y devuelve el nodo creado.
+
+        Recorre la lista hasta llegar al nodo en posición i-1 y llama a
+        insertar_despues. Si i == 0 inserta al principio reenlazando primero.
+
+        Precondición: 0 <= i <= len(lista).
+        Complejidad temporal: O(i) — recorre hasta i nodos.
+        """
+        if i < 0 or i > self.n:
+            raise IndexError(f"índice {i} fuera de rango para lista de {self.n} elementos")
+        if i == 0:
+            # Insertar antes del primer nodo (o en lista vacía).
+            nuevo = Nodo(dato)
+            nuevo.sig = self.primero
+            if self.primero is None:
+                self.ultimo = nuevo
+            else:
+                self.primero.ant = nuevo
+            self.primero = nuevo
+            self.n += 1
+            return nuevo
+        # Avanzar hasta el nodo que quedará justo antes del nuevo.
+        actual = self.primero
+        for _ in range(i - 1):
+            actual = actual.sig
+        return self.insertar_despues(actual, dato)
