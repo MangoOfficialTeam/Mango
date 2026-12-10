@@ -51,7 +51,6 @@ class ListaDoble:
         nuevo = Nodo(dato)
         nuevo.ant = self.ultimo
         if self.ultimo is None:
-            # Lista vacía: el nuevo nodo es también el primero.
             self.primero = nuevo
         else:
             self.ultimo.sig = nuevo
@@ -72,22 +71,41 @@ class ListaDoble:
         Complejidad temporal: O(1). Mejor y peor caso coinciden.
         """
         if self.es_vacia() and nodo is None:
-            # Caso especial: insertar en lista vacía.
             return self.insertar_final(dato)
         if nodo is None:
             raise ValueError("nodo no puede ser None en una lista no vacía")
         nuevo = Nodo(dato)
-        # Orden de asignaciones: primero enlazamos el nuevo nodo hacia sus vecinos
-        # (pasos 1 y 2), luego actualizamos los vecinos para que apunten al nuevo
-        # (pasos 3 y 4). Así no perdemos ninguna referencia durante el proceso.
         nuevo.ant = nodo              # 1. el nuevo apunta al nodo de la izquierda
         nuevo.sig = nodo.sig          # 2. guardamos nodo.sig ANTES de modificarlo
         if nodo.sig is None:
-            # Nodo era el último; el nuevo pasa a ser el último.
             self.ultimo = nuevo       # 3a.
         else:
-            # Hay un nodo a la derecha; lo enlazamos con el nuevo.
             nodo.sig.ant = nuevo      # 3b.
         nodo.sig = nuevo              # 4. ahora sí actualizamos nodo.sig
         self.n += 1
         return nuevo
+
+    def eliminar(self, nodo):
+        """Elimina nodo de la lista.
+
+        Casos tratados aquí (casos 1 y 2):
+          - Caso 1: la lista tiene un único nodo → la lista queda vacía.
+          - Caso 2: nodo es el primero y hay más nodos → el segundo pasa a ser primero.
+
+        Precondición: nodo pertenece a esta lista.
+        Complejidad temporal: O(1). Solo se tocan los vecinos directos.
+        """
+        if self.primero is self.ultimo:
+            # Caso 1: único nodo en la lista.
+            self.primero = None
+            self.ultimo = None
+        elif nodo is self.primero:
+            # Caso 2: eliminar el primer nodo (tiene sucesor).
+            self.primero = nodo.sig
+            self.primero.ant = None
+        else:
+            # Casos 3 y 4 se implementarán a continuación.
+            raise NotImplementedError("eliminar: caso no implementado todavía")
+        self.n -= 1
+        nodo.ant = None
+        nodo.sig = None
