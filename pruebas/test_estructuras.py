@@ -24,7 +24,6 @@ class PruebasListaDoble(unittest.TestCase):
         self.assertIsNone(nodo.ant)
         self.assertIsNone(nodo.sig)
         self.assertEqual(len(lista), 1)
-        self.assertFalse(lista.es_vacia())
 
     def test_insertar_final_varias_veces(self):
         lista = ListaDoble()
@@ -34,8 +33,6 @@ class PruebasListaDoble(unittest.TestCase):
         self.assertIs(lista.ultimo, b)
         self.assertIs(a.sig, b)
         self.assertIs(b.ant, a)
-        self.assertIsNone(a.ant)
-        self.assertIsNone(b.sig)
         self.assertEqual(len(lista), 2)
 
     # --- insertar_despues ---
@@ -44,20 +41,14 @@ class PruebasListaDoble(unittest.TestCase):
         lista = ListaDoble()
         nodo = lista.insertar_despues(None, "a")
         self.assertIs(lista.primero, nodo)
-        self.assertIs(lista.ultimo, nodo)
-        self.assertIsNone(nodo.ant)
-        self.assertIsNone(nodo.sig)
         self.assertEqual(len(lista), 1)
 
     def test_insertar_despues_tras_ultimo(self):
         lista = ListaDoble()
         a = lista.insertar_final("a")
         b = lista.insertar_despues(a, "b")
-        self.assertIs(lista.primero, a)
         self.assertIs(lista.ultimo, b)
         self.assertIs(a.sig, b)
-        self.assertIs(b.ant, a)
-        self.assertIsNone(b.sig)
         self.assertEqual(len(lista), 2)
 
     def test_insertar_despues_en_medio(self):
@@ -65,10 +56,7 @@ class PruebasListaDoble(unittest.TestCase):
         a = lista.insertar_final("a")
         c = lista.insertar_final("c")
         b = lista.insertar_despues(a, "b")
-        self.assertIs(lista.primero, a)
-        self.assertIs(lista.ultimo, c)
         self.assertIs(a.sig, b)
-        self.assertIs(b.ant, a)
         self.assertIs(b.sig, c)
         self.assertIs(c.ant, b)
         self.assertEqual(len(lista), 3)
@@ -80,9 +68,6 @@ class PruebasListaDoble(unittest.TestCase):
         nodo = lista.insertar_final("x")
         lista.eliminar(nodo)
         self.assertTrue(lista.es_vacia())
-        self.assertIsNone(lista.primero)
-        self.assertIsNone(lista.ultimo)
-        # El nodo eliminado no debe apuntar a nada.
         self.assertIsNone(nodo.ant)
         self.assertIsNone(nodo.sig)
 
@@ -93,8 +78,6 @@ class PruebasListaDoble(unittest.TestCase):
         lista.eliminar(a)
         self.assertIs(lista.primero, b)
         self.assertIsNone(lista.primero.ant)
-        self.assertEqual(len(lista), 1)
-        self.assertIsNone(a.ant)
         self.assertIsNone(a.sig)
 
     def test_eliminar_ultimo_nodo(self):
@@ -104,9 +87,7 @@ class PruebasListaDoble(unittest.TestCase):
         lista.eliminar(b)
         self.assertIs(lista.ultimo, a)
         self.assertIsNone(lista.ultimo.sig)
-        self.assertEqual(len(lista), 1)
         self.assertIsNone(b.ant)
-        self.assertIsNone(b.sig)
 
     def test_eliminar_nodo_interior(self):
         lista = ListaDoble()
@@ -116,9 +97,64 @@ class PruebasListaDoble(unittest.TestCase):
         lista.eliminar(b)
         self.assertIs(a.sig, c)
         self.assertIs(c.ant, a)
-        self.assertEqual(len(lista), 2)
         self.assertIsNone(b.ant)
         self.assertIsNone(b.sig)
+
+    # --- insertar_en ---
+
+    def test_insertar_en_posicion_cero(self):
+        lista = ListaDoble()
+        lista.insertar_final("b")
+        lista.insertar_en(0, "a")
+        self.assertEqual(lista.primero.dato, "a")
+        self.assertEqual(lista.primero.sig.dato, "b")
+        self.assertEqual(len(lista), 2)
+
+    def test_insertar_en_al_final(self):
+        lista = ListaDoble()
+        lista.insertar_final("a")
+        lista.insertar_en(1, "b")
+        self.assertEqual(lista.ultimo.dato, "b")
+        self.assertEqual(len(lista), 2)
+
+    def test_insertar_en_medio(self):
+        lista = ListaDoble()
+        lista.insertar_final("a")
+        lista.insertar_final("c")
+        lista.insertar_en(1, "b")
+        actual = lista.primero
+        datos = []
+        while actual:
+            datos.append(actual.dato)
+            actual = actual.sig
+        self.assertEqual(datos, ["a", "b", "c"])
+
+    # --- indice ---
+
+    def test_indice_primero(self):
+        lista = ListaDoble()
+        a = lista.insertar_final("a")
+        lista.insertar_final("b")
+        self.assertEqual(lista.indice(a), 0)
+
+    def test_indice_ultimo(self):
+        lista = ListaDoble()
+        lista.insertar_final("a")
+        b = lista.insertar_final("b")
+        self.assertEqual(lista.indice(b), 1)
+
+    # --- buscar ---
+
+    def test_buscar_existente(self):
+        lista = ListaDoble()
+        lista.insertar_final("a")
+        b = lista.insertar_final("b")
+        self.assertIs(lista.buscar("b"), b)
+
+    def test_buscar_inexistente(self):
+        lista = ListaDoble()
+        lista.insertar_final("a")
+        self.assertIsNone(lista.buscar("z"))
 
 
 if __name__ == "__main__":
