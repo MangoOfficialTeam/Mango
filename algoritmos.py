@@ -34,13 +34,9 @@ def _insertar_despues_nodo(lista, pos, nodo):
 
 
 def ordenar_insercion(lista, clave=lambda x: x):
-    """Ordena lista (ListaDoble) usando inserción directa. Estable. O(n^2).
-
-    Mueve los nodos reenlazando punteros, nunca intercambia datos.
-    """
+    """Ordena lista (ListaDoble) usando inserción directa. Estable. O(n^2)."""
     if lista.es_vacia():
         return
-
     actual = lista.primero.sig
     while actual is not None:
         siguiente = actual.sig
@@ -55,9 +51,7 @@ def ordenar_insercion(lista, clave=lambda x: x):
 
 
 def busqueda_binaria(lista, clave_objetivo, clave=lambda x: x):
-    """Busca en lista (ListaDoble ordenada) el nodo con clave == clave_objetivo.
-    Versión iterativa. Devuelve el nodo o None.
-    """
+    """Búsqueda binaria iterativa en lista (ListaDoble ordenada). O(n)."""
     izq = 0
     der = len(lista) - 1
     while izq <= der:
@@ -77,30 +71,16 @@ def busqueda_binaria(lista, clave_objetivo, clave=lambda x: x):
 
 def busqueda_binaria_rec(lista, clave_objetivo, clave=lambda x: x,
                          izq=None, der=None, _inicio=True):
-    """Búsqueda binaria recursiva en lista (ListaDoble ordenada) (D4).
-
-    Llamada pública: busqueda_binaria_rec(lista, clave_objetivo).
-    izq y der son índices enteros que delimitan el rango de búsqueda.
-
-    D4-b: izq > der → no encontrado, devuelve None.
-    D4-r: calcula mid, compara y llama solo con la mitad correcta.
-
-    Devuelve el nodo encontrado o None.
-    """
+    """Búsqueda binaria recursiva en lista (ListaDoble ordenada) (D4)."""
     if _inicio:
         izq = 0
         der = len(lista) - 1
-
     if izq > der:
         return None
-
     mid = (izq + der) // 2
-
-    # Avanzar hasta el nodo en posición mid.
     nodo_mid = lista.primero
     for _ in range(mid):
         nodo_mid = nodo_mid.sig
-
     valor_mid = clave(nodo_mid.dato)
     if valor_mid == clave_objetivo:
         return nodo_mid
@@ -110,3 +90,101 @@ def busqueda_binaria_rec(lista, clave_objetivo, clave=lambda x: x,
     else:
         return busqueda_binaria_rec(lista, clave_objetivo, clave,
                                     izq, mid - 1, _inicio=False)
+
+
+# ---------------------------------------------------------------------------
+# D5 — Mergesort recursivo sobre ListaDoble
+# ---------------------------------------------------------------------------
+
+def _partir_lista(lista):
+    """Divide lista en dos mitades con tortuga/liebre.
+    Devuelve (izq, der) como dos ListaDoble nuevas que reutilizan los nodos.
+    """
+    from estructuras import ListaDoble
+
+    if lista.es_vacia() or len(lista) == 1:
+        return lista, ListaDoble()
+
+    tortuga = lista.primero
+    liebre = lista.primero
+    while liebre.sig is not None and liebre.sig.sig is not None:
+        tortuga = tortuga.sig
+        liebre = liebre.sig.sig
+
+    # Cortar entre tortuga y tortuga.sig
+    punto_corte = tortuga.sig
+    tortuga.sig = None
+    if punto_corte is not None:
+        punto_corte.ant = None
+
+    izq = ListaDoble()
+    izq.primero = lista.primero
+    izq.ultimo = tortuga
+    izq.n = 0
+    nodo = izq.primero
+    while nodo is not None:
+        izq.n += 1
+        nodo = nodo.sig
+
+    der = ListaDoble()
+    der.primero = punto_corte
+    der.ultimo = lista.ultimo
+    der.n = lista.n - izq.n
+
+    return izq, der
+
+
+def _mezclar(izq, der, clave):
+    """Mezcla dos ListaDoble ordenadas en una nueva lista ordenada.
+    Reutiliza los nodos; devuelve una nueva ListaDoble.
+    """
+    from estructuras import ListaDoble
+
+    resultado = ListaDoble()
+    n_izq = izq.primero
+    n_der = der.primero
+
+    while n_izq is not None and n_der is not None:
+        if clave(n_izq.dato) <= clave(n_der.dato):
+            siguiente = n_izq.sig
+            n_izq.ant = None
+            n_izq.sig = None
+            resultado.insertar_final_nodo(n_izq)
+            n_izq = siguiente
+        else:
+            siguiente = n_der.sig
+            n_der.ant = None
+            n_der.sig = None
+            resultado.insertar_final_nodo(n_der)
+            n_der = siguiente
+
+    resto = n_izq if n_izq is not None else n_der
+    while resto is not None:
+        siguiente = resto.sig
+        resto.ant = None
+        resto.sig = None
+        resultado.insertar_final_nodo(resto)
+        resto = siguiente
+
+    return resultado
+
+
+def mergesort(lista, clave=lambda x: x):
+    """Ordena lista (ListaDoble) con mergesort recursivo (D5). O(n log n).
+
+    D5-b: vacía o 1 elemento → ya ordenada.
+    D5-r: partir → mergesort(izq) → mergesort(der) → mezclar.
+
+    Estable y reorganiza nodos sin crear nodos nuevos.
+    """
+    if lista.es_vacia() or len(lista) == 1:
+        return
+
+    izq, der = _partir_lista(lista)
+    mergesort(izq, clave)
+    mergesort(der, clave)
+    mezclada = _mezclar(izq, der, clave)
+
+    lista.primero = mezclada.primero
+    lista.ultimo = mezclada.ultimo
+    lista.n = mezclada.n

@@ -25,17 +25,24 @@ class ListaDoble:
         return self.n
 
     def insertar_final(self, dato):
+        """Crea un Nodo nuevo con dato y lo añade al final. O(1)."""
         nuevo = Nodo(dato)
-        nuevo.ant = self.ultimo
+        return self.insertar_final_nodo(nuevo)
+
+    def insertar_final_nodo(self, nodo):
+        """Añade un Nodo ya existente al final. O(1). Uso interno (mergesort)."""
+        nodo.ant = self.ultimo
+        nodo.sig = None
         if self.ultimo is None:
-            self.primero = nuevo
+            self.primero = nodo
         else:
-            self.ultimo.sig = nuevo
-        self.ultimo = nuevo
+            self.ultimo.sig = nodo
+        self.ultimo = nodo
         self.n += 1
-        return nuevo
+        return nodo
 
     def insertar_despues(self, nodo, dato):
+        """Inserta dato después de nodo. O(1)."""
         if self.es_vacia() and nodo is None:
             return self.insertar_final(dato)
         if nodo is None:
@@ -52,6 +59,7 @@ class ListaDoble:
         return nuevo
 
     def eliminar(self, nodo):
+        """Elimina nodo. O(1)."""
         if self.primero is self.ultimo:
             self.primero = None
             self.ultimo = None
@@ -69,6 +77,7 @@ class ListaDoble:
         nodo.sig = None
 
     def insertar_en(self, i, dato):
+        """Inserta en posición i (0-indexado). O(i)."""
         if i < 0 or i > self.n:
             raise IndexError(f"índice {i} fuera de rango")
         if i == 0:
@@ -87,6 +96,7 @@ class ListaDoble:
         return self.insertar_despues(actual, dato)
 
     def indice(self, nodo):
+        """Posición 0-indexado de nodo. O(n)."""
         actual = self.primero
         pos = 0
         while actual is not None:
@@ -97,6 +107,7 @@ class ListaDoble:
         raise ValueError("el nodo no pertenece a esta lista")
 
     def buscar(self, dato):
+        """Primer nodo con dato == dato, o None. O(n)."""
         actual = self.primero
         while actual is not None:
             if actual.dato == dato:
@@ -137,40 +148,23 @@ class ListaDoble:
         return resto
 
     def invertir(self, nodo=None, _inicio=True):
-        """Invierte el orden de los nodos en su lugar (D3).
-
-        Recorre la lista recursivamente hasta el final y, en la vuelta,
-        intercambia los punteros ant y sig de cada nodo.
-        Al terminar, actualiza self.primero y self.ultimo.
-
-        D3-b: nodo is None → no hace nada.
-        D3-r: invertir(nodo.sig) ; intercambiar(nodo.ant, nodo.sig).
-
-        Complejidad temporal: O(n). No crea nodos nuevos.
-        """
+        """Invierte el orden de los nodos en su lugar (D3). O(n)."""
         if _inicio:
             if self.es_vacia():
                 return
-            # El último nodo pasará a ser el primero tras invertir.
             nuevo_primero = self.ultimo
-            nodo = self.primero
-            self._invertir_rec(nodo)
+            self._invertir_rec(self.primero)
             self.primero = nuevo_primero
-            # El último es el nodo cuyo sig es None después del intercambio,
-            # que es el antiguo primero (ya apuntado por el primer nodo original).
-            # Recorremos para actualizar self.ultimo.
             actual = self.primero
             while actual.sig is not None:
                 actual = actual.sig
             self.ultimo = actual
-        # (la lógica recursiva está en _invertir_rec)
 
     def _invertir_rec(self, nodo):
-        """Auxiliar recursivo de invertir: intercambia ant y sig de nodo."""
+        """Auxiliar recursivo de invertir."""
         if nodo is None:
             return
         self._invertir_rec(nodo.sig)
-        # Intercambiamos ant y sig.
         nodo.ant, nodo.sig = nodo.sig, nodo.ant
 
 
