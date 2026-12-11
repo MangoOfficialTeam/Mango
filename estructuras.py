@@ -19,15 +19,12 @@ class ListaDoble:
         self.n = 0
 
     def es_vacia(self):
-        """O(1)."""
         return self.n == 0
 
     def __len__(self):
-        """O(1)."""
         return self.n
 
     def insertar_final(self, dato):
-        """Añade dato al final. O(1)."""
         nuevo = Nodo(dato)
         nuevo.ant = self.ultimo
         if self.ultimo is None:
@@ -39,7 +36,6 @@ class ListaDoble:
         return nuevo
 
     def insertar_despues(self, nodo, dato):
-        """Inserta dato después de nodo. O(1)."""
         if self.es_vacia() and nodo is None:
             return self.insertar_final(dato)
         if nodo is None:
@@ -56,7 +52,6 @@ class ListaDoble:
         return nuevo
 
     def eliminar(self, nodo):
-        """Elimina nodo. O(1)."""
         if self.primero is self.ultimo:
             self.primero = None
             self.ultimo = None
@@ -74,7 +69,6 @@ class ListaDoble:
         nodo.sig = None
 
     def insertar_en(self, i, dato):
-        """Inserta en posición i (0-indexado). O(i)."""
         if i < 0 or i > self.n:
             raise IndexError(f"índice {i} fuera de rango")
         if i == 0:
@@ -93,7 +87,6 @@ class ListaDoble:
         return self.insertar_despues(actual, dato)
 
     def indice(self, nodo):
-        """Posición 0-indexado de nodo. O(n)."""
         actual = self.primero
         pos = 0
         while actual is not None:
@@ -104,7 +97,6 @@ class ListaDoble:
         raise ValueError("el nodo no pertenece a esta lista")
 
     def buscar(self, dato):
-        """Primer nodo con dato == dato, o None. O(n)."""
         actual = self.primero
         while actual is not None:
             if actual.dato == dato:
@@ -117,7 +109,7 @@ class ListaDoble:
     # -------------------------------------------------------------------------
 
     def duracion_total_rec(self, nodo=None, _inicio=True):
-        """Suma de duraciones desde nodo hasta el final (D1). O(n)."""
+        """Suma de duraciones desde nodo (D1). O(n)."""
         if _inicio:
             nodo = self.primero
         if nodo is None:
@@ -125,7 +117,7 @@ class ListaDoble:
         return nodo.dato.duracion + self.duracion_total_rec(nodo.sig, _inicio=False)
 
     def duracion_total(self):
-        """Suma de duraciones, versión iterativa. O(n)."""
+        """Suma de duraciones iterativa. O(n)."""
         total = 0
         actual = self.primero
         while actual is not None:
@@ -134,16 +126,7 @@ class ListaDoble:
         return total
 
     def canciones_de(self, artista, nodo=None, _inicio=True):
-        """Devuelve lista Python con las canciones cuyo artista coincide (D2).
-
-        Recorre recursivamente la lista desde nodo hasta el final y acumula
-        en una lista de Python las canciones del artista indicado.
-
-        D2-b: nodo is None → devuelve [].
-        D2-r: canciones_de desde nodo.sig + (prepende nodo.dato si coincide).
-
-        Complejidad temporal: O(n).
-        """
+        """Canciones del artista (D2). O(n)."""
         if _inicio:
             nodo = self.primero
         if nodo is None:
@@ -153,10 +136,45 @@ class ListaDoble:
             return [nodo.dato] + resto
         return resto
 
+    def invertir(self, nodo=None, _inicio=True):
+        """Invierte el orden de los nodos en su lugar (D3).
+
+        Recorre la lista recursivamente hasta el final y, en la vuelta,
+        intercambia los punteros ant y sig de cada nodo.
+        Al terminar, actualiza self.primero y self.ultimo.
+
+        D3-b: nodo is None → no hace nada.
+        D3-r: invertir(nodo.sig) ; intercambiar(nodo.ant, nodo.sig).
+
+        Complejidad temporal: O(n). No crea nodos nuevos.
+        """
+        if _inicio:
+            if self.es_vacia():
+                return
+            # El último nodo pasará a ser el primero tras invertir.
+            nuevo_primero = self.ultimo
+            nodo = self.primero
+            self._invertir_rec(nodo)
+            self.primero = nuevo_primero
+            # El último es el nodo cuyo sig es None después del intercambio,
+            # que es el antiguo primero (ya apuntado por el primer nodo original).
+            # Recorremos para actualizar self.ultimo.
+            actual = self.primero
+            while actual.sig is not None:
+                actual = actual.sig
+            self.ultimo = actual
+        # (la lógica recursiva está en _invertir_rec)
+
+    def _invertir_rec(self, nodo):
+        """Auxiliar recursivo de invertir: intercambia ant y sig de nodo."""
+        if nodo is None:
+            return
+        self._invertir_rec(nodo.sig)
+        # Intercambiamos ant y sig.
+        nodo.ant, nodo.sig = nodo.sig, nodo.ant
+
 
 class _NodoPila:
-    """Nodo interno de la Pila enlazada."""
-
     def __init__(self, dato, siguiente=None):
         self.dato = dato
         self.siguiente = siguiente
@@ -194,8 +212,6 @@ class Pila:
 
 
 class _NodoCola:
-    """Nodo interno de la Cola enlazada."""
-
     def __init__(self, dato):
         self.dato = dato
         self.sig = None
