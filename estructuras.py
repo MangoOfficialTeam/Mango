@@ -29,24 +29,18 @@ class ListaDoble:
     def __init__(self):
         self.primero = None
         self.ultimo = None
-        self.n = 0        # número de elementos
+        self.n = 0
 
     def es_vacia(self):
-        """Devuelve True si la lista no tiene elementos.
-        Complejidad temporal: O(1).
-        """
+        """Devuelve True si la lista no tiene elementos. O(1)."""
         return self.n == 0
 
     def __len__(self):
-        """Devuelve el número de elementos.
-        Complejidad temporal: O(1).
-        """
+        """Devuelve el número de elementos. O(1)."""
         return self.n
 
     def insertar_final(self, dato):
-        """Añade dato al final de la lista y devuelve el nodo creado.
-        Complejidad temporal: O(1). Accede directamente a self.ultimo.
-        """
+        """Añade dato al final de la lista y devuelve el nodo creado. O(1)."""
         nuevo = Nodo(dato)
         nuevo.ant = self.ultimo
         if self.ultimo is None:
@@ -58,9 +52,7 @@ class ListaDoble:
         return nuevo
 
     def insertar_despues(self, nodo, dato):
-        """Inserta dato justo después de nodo y devuelve el nodo creado.
-        Complejidad temporal: O(1). Mejor y peor caso coinciden.
-        """
+        """Inserta dato justo después de nodo y devuelve el nodo creado. O(1)."""
         if self.es_vacia() and nodo is None:
             return self.insertar_final(dato)
         if nodo is None:
@@ -77,8 +69,7 @@ class ListaDoble:
         return nuevo
 
     def eliminar(self, nodo):
-        """Elimina nodo de la lista. Complejidad temporal: O(1).
-        """
+        """Elimina nodo de la lista. O(1)."""
         if self.primero is self.ultimo:
             self.primero = None
             self.ultimo = None
@@ -96,9 +87,7 @@ class ListaDoble:
         nodo.sig = None
 
     def insertar_en(self, i, dato):
-        """Inserta dato en la posición i (0-indexado) y devuelve el nodo creado.
-        Complejidad temporal: O(i).
-        """
+        """Inserta dato en la posición i (0-indexado) y devuelve el nodo creado. O(i)."""
         if i < 0 or i > self.n:
             raise IndexError(f"índice {i} fuera de rango para lista de {self.n} elementos")
         if i == 0:
@@ -117,12 +106,7 @@ class ListaDoble:
         return self.insertar_despues(actual, dato)
 
     def indice(self, nodo):
-        """Devuelve la posición (0-indexado) de nodo en la lista.
-
-        Recorre desde el principio contando nodos hasta encontrar el buscado.
-        Precondición: nodo pertenece a esta lista.
-        Complejidad temporal: O(n).
-        """
+        """Devuelve la posición (0-indexado) de nodo en la lista. O(n)."""
         actual = self.primero
         pos = 0
         while actual is not None:
@@ -133,17 +117,41 @@ class ListaDoble:
         raise ValueError("el nodo no pertenece a esta lista")
 
     def buscar(self, dato):
-        """Devuelve el primer nodo cuyo dato == dato, o None si no existe.
-
-        Recorre la lista de principio a fin comparando por igualdad (==).
-        Complejidad temporal: O(n).
-        """
+        """Devuelve el primer nodo cuyo dato == dato, o None si no existe. O(n)."""
         actual = self.primero
         while actual is not None:
             if actual.dato == dato:
                 return actual
             actual = actual.sig
         return None
+
+    # -------------------------------------------------------------------------
+    # Métodos recursivos (sección D del enunciado)
+    # -------------------------------------------------------------------------
+
+    def duracion_total_rec(self, nodo=None, _inicio=True):
+        """Suma las duraciones de las canciones desde nodo hasta el final (D1).
+
+        Llamada pública: lista.duracion_total_rec() sin argumentos.
+        Caso base:      nodo is None → devuelve 0.
+        Caso recursivo: duracion(nodo) + duracion_total_rec(nodo.sig).
+
+        Complejidad temporal: O(n).
+        """
+        if _inicio:
+            nodo = self.primero
+        if nodo is None:
+            return 0
+        return nodo.dato.duracion + self.duracion_total_rec(nodo.sig, _inicio=False)
+
+    def duracion_total(self):
+        """Suma las duraciones de todas las canciones (versión iterativa). O(n)."""
+        total = 0
+        actual = self.primero
+        while actual is not None:
+            total += actual.dato.duracion
+            actual = actual.sig
+        return total
 
 
 class _NodoPila:
@@ -183,9 +191,7 @@ class Pila:
         self._n += 1
 
     def pop(self):
-        """Desapila y devuelve el dato de la cima. O(1).
-        Lanza IndexError si la pila está vacía.
-        """
+        """Desapila y devuelve el dato de la cima. O(1)."""
         if self.es_vacia():
             raise IndexError("pop en pila vacía")
         dato = self._cima.dato
@@ -194,9 +200,7 @@ class Pila:
         return dato
 
     def cima(self):
-        """Devuelve el dato de la cima sin desapilar. O(1).
-        Lanza IndexError si la pila está vacía.
-        """
+        """Devuelve el dato de la cima sin desapilar. O(1)."""
         if self.es_vacia():
             raise IndexError("cima en pila vacía")
         return self._cima.dato
@@ -239,7 +243,6 @@ class Cola:
         """Añade dato al final de la cola. O(1)."""
         nuevo = _NodoCola(dato)
         if self.final is None:
-            # Cola vacía: el nuevo nodo es frente y final a la vez.
             self.frente = nuevo
         else:
             self.final.sig = nuevo
@@ -247,23 +250,18 @@ class Cola:
         self._n += 1
 
     def desencolar(self):
-        """Elimina y devuelve el dato del frente de la cola. O(1).
-        Lanza IndexError si la cola está vacía.
-        """
+        """Elimina y devuelve el dato del frente de la cola. O(1)."""
         if self.es_vacia():
             raise IndexError("desencolar en cola vacía")
         dato = self.frente.dato
         self.frente = self.frente.sig
         if self.frente is None:
-            # La cola ha quedado vacía.
             self.final = None
         self._n -= 1
         return dato
 
     def ver_frente(self):
-        """Devuelve el dato del frente sin desencolar. O(1).
-        Lanza IndexError si la cola está vacía.
-        """
+        """Devuelve el dato del frente sin desencolar. O(1)."""
         if self.es_vacia():
             raise IndexError("ver_frente en cola vacía")
         return self.frente.dato
