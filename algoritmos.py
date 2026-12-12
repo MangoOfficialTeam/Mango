@@ -188,3 +188,15 @@ def mergesort(lista, clave=lambda x: x):
     lista.primero = mezclada.primero
     lista.ultimo = mezclada.ultimo
     lista.n = mezclada.n
+
+
+# --- búsquedas en el catálogo (list de Python ordenado por id) ---
+
+def busqueda_secuencial(catalogo, id_cancion):
+    """Búsqueda secuencial en el catálogo (E3), solo para compararla con la binaria.
+    Devuelve la canción o None. Mejor caso O(1), peor O(m).
+    """
+    for i in range(len(catalogo)):
+        if catalogo[i].id == id_cancion:
+            return catalogo[i]
+    return None                                 # lo ha recorrido entero sin encontrarlo

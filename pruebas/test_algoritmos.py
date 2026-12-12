@@ -1,7 +1,8 @@
 import unittest
 
 from estructuras import ListaDoble
-from algoritmos import ordenar_insercion, busqueda_binaria
+from algoritmos import ordenar_insercion, busqueda_binaria, busqueda_secuencial
+from cancion import Cancion
 
 
 def _datos(lista):
@@ -106,6 +107,35 @@ class PruebasBusquedaBinaria(unittest.TestCase):
     def test_buscar_inexistente(self):
         lista = self._lista_ordenada([1, 2, 4, 8])
         self.assertIsNone(busqueda_binaria(lista, 5))
+
+
+def _catalogo(ids):
+    return [Cancion(i, "Título " + i, "Artista", 180) for i in ids]   # solo importa el id
+
+
+class PruebasBusquedaSecuencial(unittest.TestCase):      # E3
+
+    def test_catalogo_vacio(self):
+        self.assertIsNone(busqueda_secuencial([], "C001"))
+
+    def test_un_elemento(self):
+        self.assertEqual(busqueda_secuencial(_catalogo(["C001"]), "C001").id, "C001")
+        self.assertIsNone(busqueda_secuencial(_catalogo(["C001"]), "C002"))
+
+    def test_primero_y_ultimo(self):
+        catalogo = _catalogo(["C001", "C003", "C005"])
+        self.assertIs(busqueda_secuencial(catalogo, "C001"), catalogo[0])
+        self.assertIs(busqueda_secuencial(catalogo, "C005"), catalogo[2])
+
+    def test_inexistente(self):
+        catalogo = _catalogo(["C001", "C003", "C005"])
+        self.assertIsNone(busqueda_secuencial(catalogo, "C000"))      # menor que todos
+        self.assertIsNone(busqueda_secuencial(catalogo, "C004"))      # hueco en medio
+        self.assertIsNone(busqueda_secuencial(catalogo, "C999"))      # mayor que todos
+
+    def test_catalogo_desordenado(self):
+        catalogo = _catalogo(["C007", "C002", "C005"])                # no necesita orden
+        self.assertIs(busqueda_secuencial(catalogo, "C005"), catalogo[2])
 
 
 if __name__ == "__main__":
