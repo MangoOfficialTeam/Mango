@@ -41,3 +41,19 @@ def buscar_cancion(catalogo, id_cancion):
         else:
             der = mid - 1
     return None
+
+
+def buscar_cancion_rec(catalogo, id_cancion, izq=0, der=None):
+    """Búsqueda binaria recursiva en catalogo[izq..der] (D4). Pre: ordenado por id.
+    Devuelve la Cancion o None. Mejor caso O(1), peor O(log m). Profundidad O(log m).
+    """
+    if der is None:
+        der = len(catalogo) - 1                 # primera llamada: todo el catálogo
+    if izq > der:
+        return None                             # caso base: intervalo vacío
+    mid = (izq + der) // 2
+    if catalogo[mid].id == id_cancion:
+        return catalogo[mid]                    # caso base: encontrada
+    if catalogo[mid].id < id_cancion:
+        return buscar_cancion_rec(catalogo, id_cancion, mid + 1, der)   # caso general: mitad derecha
+    return buscar_cancion_rec(catalogo, id_cancion, izq, mid - 1)       # caso general: mitad izquierda
