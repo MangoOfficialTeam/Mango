@@ -3,6 +3,7 @@ import unittest
 from estructuras import ListaDoble
 from algoritmos import ordenar_insercion, busqueda_binaria, busqueda_secuencial
 from cancion import Cancion
+from catalogo import buscar_cancion, buscar_cancion_rec
 
 
 def _datos(lista):
@@ -136,6 +137,48 @@ class PruebasBusquedaSecuencial(unittest.TestCase):      # E3
     def test_catalogo_desordenado(self):
         catalogo = _catalogo(["C007", "C002", "C005"])                # no necesita orden
         self.assertIs(busqueda_secuencial(catalogo, "C005"), catalogo[2])
+
+
+class PruebasBuscarCancion(unittest.TestCase):  # E2: binaria iterativa del catalogo
+
+    def buscar(self, catalogo, id_cancion):
+        return buscar_cancion(catalogo, id_cancion)
+
+    def test_catalogo_vacio(self):
+        self.assertIsNone(self.buscar([], "C001"))
+
+    def test_un_elemento(self):
+        catalogo = _catalogo(["C001"])
+        self.assertIs(self.buscar(catalogo, "C001"), catalogo[0])
+        self.assertIsNone(self.buscar(catalogo, "C002"))
+
+    def test_primero_medio_ultimo(self):
+        catalogo = _catalogo(["C001", "C003", "C005", "C007", "C009"])
+        self.assertIs(self.buscar(catalogo, "C001"), catalogo[0])
+        self.assertIs(self.buscar(catalogo, "C005"), catalogo[2])
+        self.assertIs(self.buscar(catalogo, "C009"), catalogo[4])
+
+    def test_inexistentes(self):
+        catalogo = _catalogo(["C001", "C003", "C005", "C007", "C009"])
+        self.assertIsNone(self.buscar(catalogo, "C000"))  # menor que todos
+        self.assertIsNone(self.buscar(catalogo, "C004"))  # hueco en medio
+        self.assertIsNone(self.buscar(catalogo, "C999"))  # mayor que todos
+
+    def test_tamano_par(self):
+        catalogo = _catalogo(["C002", "C004", "C006", "C008"])  # con tamano par el medio cae a la izquierda
+        for i in range(len(catalogo)):
+            self.assertIs(self.buscar(catalogo, catalogo[i].id), catalogo[i])
+
+
+class PruebasBuscarCancionRec(PruebasBuscarCancion):  # D4: hereda los mismos casos
+
+    def buscar(self, catalogo, id_cancion):
+        return buscar_cancion_rec(catalogo, id_cancion)
+
+    def test_subintervalo(self):
+        catalogo = _catalogo(["C001", "C003", "C005", "C007", "C009"])
+        self.assertIsNone(buscar_cancion_rec(catalogo, "C001", 2, 4))  # C001 queda fuera de [2, 4]
+        self.assertIs(buscar_cancion_rec(catalogo, "C009", 2, 4), catalogo[4])
 
 
 if __name__ == "__main__":
