@@ -2,7 +2,7 @@ import random
 import unittest
 
 from estructuras import ListaDoble
-from algoritmos import ordenar_insercion, busqueda_binaria, busqueda_secuencial
+from algoritmos import ordenar_insercion, busqueda_binaria, busqueda_secuencial, mergesort
 from cancion import Cancion
 from catalogo import buscar_cancion, buscar_cancion_rec, cargar_catalogo, _insertion_sort
 
@@ -254,6 +254,58 @@ class PruebasInsercionCatalogo(unittest.TestCase):  # F1: insercion sobre el lis
         self.assertEqual(_ids(catalogo), ["C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008"])
         self.assertEqual(catalogo[6].titulo, "Río de invierno")  # se lee bien en utf-8
         self.assertEqual(catalogo[5].duracion, 305)  # la duracion se guarda como entero
+
+
+def _lista_anexo_b():
+    lista = ListaDoble()
+    for c in cargar_catalogo(RAIZ + "/datos/catalogo_anexoB.csv"):
+        lista.insertar_final(c)
+    return lista
+
+
+def _ids_lista(lista):
+    return [c.id for c in _datos(lista)]
+
+
+def _por_duracion(c):
+    return c.duracion
+
+
+def _por_artista(c):
+    return c.artista
+
+
+# Ordenar por duracion y despues por artista: si el segundo orden es estable,
+# dentro de cada artista las canciones siguen de la mas corta a la mas larga.
+POR_DURACION = ["C008", "C005", "C002", "C003", "C004", "C007", "C001", "C006"]
+POR_ARTISTA_Y_DURACION = [
+    "C008", "C003",  # Kilómetro Sur: 3:00, 3:47
+    "C002", "C001",  # Los Faros: 3:32, 4:23
+    "C004", "C007",  # Marta Solé: 3:51, 4:05
+    "C005", "C006",  # Nube Alta: 3:18, 5:05
+]
+
+
+class PruebasEstabilidadEncadenada(unittest.TestCase):  # F: las dos ordenaciones de la lista son estables
+
+    def ordenar_dos_veces(self, primera, segunda):
+        lista = _lista_anexo_b()
+        primera(lista, _por_duracion)
+        self.assertEqual(_ids_lista(lista), POR_DURACION)
+        segunda(lista, _por_artista)
+        self.assertEqual(_ids_lista(lista), POR_ARTISTA_Y_DURACION)
+
+    def test_merge_y_merge(self):
+        self.ordenar_dos_veces(mergesort, mergesort)
+
+    def test_insercion_e_insercion(self):
+        self.ordenar_dos_veces(ordenar_insercion, ordenar_insercion)
+
+    def test_merge_e_insercion(self):
+        self.ordenar_dos_veces(mergesort, ordenar_insercion)
+
+    def test_insercion_y_merge(self):
+        self.ordenar_dos_veces(ordenar_insercion, mergesort)
 
 
 if __name__ == "__main__":
