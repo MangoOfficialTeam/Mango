@@ -1,3 +1,4 @@
+import random
 import unittest
 
 from estructuras import ListaDoble
@@ -179,6 +180,25 @@ class PruebasBuscarCancionRec(PruebasBuscarCancion):  # D4: hereda los mismos ca
         catalogo = _catalogo(["C001", "C003", "C005", "C007", "C009"])
         self.assertIsNone(buscar_cancion_rec(catalogo, "C001", 2, 4))  # C001 queda fuera de [2, 4]
         self.assertIs(buscar_cancion_rec(catalogo, "C009", 2, 4), catalogo[4])
+
+
+class PruebasBusquedasCoinciden(unittest.TestCase):  # las tres busquedas dan lo mismo
+
+    def comprobar(self, catalogo, ids_buscados):
+        for id_cancion in ids_buscados:
+            esperado = busqueda_secuencial(catalogo, id_cancion)  # la secuencial sirve de referencia
+            self.assertIs(buscar_cancion(catalogo, id_cancion), esperado)
+            self.assertIs(buscar_cancion_rec(catalogo, id_cancion), esperado)
+
+    def test_catalogo_aleatorio(self):
+        generador = random.Random(2026)  # semilla fija, siempre el mismo catalogo
+        lista_ids = ["C%04d" % k for k in range(1000) if generador.random() < 0.3]  # sale ya ordenado
+        buscados = ["C%04d" % k for k in range(1000)]  # existentes e inexistentes
+        self.comprobar(_catalogo(lista_ids), buscados)
+
+    def test_catalogo_anexo_b(self):
+        catalogo = _catalogo(["C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008"])
+        self.comprobar(catalogo, ["C000", "C001", "C004", "C008", "C009", "C099"])
 
 
 if __name__ == "__main__":
