@@ -137,5 +137,44 @@ class PruebasReproductor(unittest.TestCase):
         self.assertEqual(len(self.r.lista), 2)
 
 
+class PruebasActualTrasOrdenar(unittest.TestCase):  # regla 8: actual sigue siendo el mismo nodo
+
+    def setUp(self):
+        self.r = Reproductor(CAT)
+        for id_cancion in ["C003", "C001", "C002"]:
+            _capturar(self.r.cmd_agregar, id_cancion)
+        _capturar(self.r.cmd_siguiente)  # actual pasa a C001, que esta en medio
+        self.nodo = self.r.actual
+
+    def comprobar_mismo_nodo(self):
+        self.assertIs(self.r.actual, self.nodo)  # el mismo objeto, no una copia
+        self.assertEqual(self.r.actual.dato.id, "C001")
+        nodo = self.r.lista.primero
+        while nodo is not None and nodo is not self.nodo:
+            nodo = nodo.sig
+        self.assertIs(nodo, self.nodo)  # y sigue enlazado dentro de la lista
+
+    def test_ordenar_merge(self):
+        for campo in ["titulo", "artista", "duracion"]:
+            _capturar(self.r.cmd_ordenar, campo, "MERGE")
+            self.comprobar_mismo_nodo()
+
+    def test_ordenar_insercion(self):
+        for campo in ["titulo", "artista", "duracion"]:
+            _capturar(self.r.cmd_ordenar, campo, "INSERCION")
+            self.comprobar_mismo_nodo()
+
+    def test_invertir(self):
+        _capturar(self.r.cmd_invertir)
+        self.comprobar_mismo_nodo()
+
+    def test_cambia_de_posicion_pero_no_de_nodo(self):
+        _capturar(self.r.cmd_ordenar, "duracion", "MERGE")  # C001 es la mas corta
+        self.assertIs(self.r.lista.primero, self.nodo)
+        _capturar(self.r.cmd_invertir)  # al invertir pasa al final
+        self.assertIs(self.r.lista.ultimo, self.nodo)
+        self.comprobar_mismo_nodo()
+
+
 if __name__ == "__main__":
     unittest.main()
