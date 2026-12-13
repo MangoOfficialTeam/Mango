@@ -4,7 +4,9 @@ import unittest
 from estructuras import ListaDoble
 from algoritmos import ordenar_insercion, busqueda_binaria, busqueda_secuencial
 from cancion import Cancion
-from catalogo import buscar_cancion, buscar_cancion_rec
+from catalogo import buscar_cancion, buscar_cancion_rec, cargar_catalogo, _insertion_sort
+
+RAIZ = __file__.replace("\\", "/").rsplit("/", 2)[0]  # carpeta del proyecto, padre de pruebas/
 
 
 def _datos(lista):
@@ -199,6 +201,59 @@ class PruebasBusquedasCoinciden(unittest.TestCase):  # las tres busquedas dan lo
     def test_catalogo_anexo_b(self):
         catalogo = _catalogo(["C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008"])
         self.comprobar(catalogo, ["C000", "C001", "C004", "C008", "C009", "C099"])
+
+
+def _ids(catalogo):
+    return [c.id for c in catalogo]
+
+
+def _por_id(c):
+    return c.id
+
+
+class PruebasInsercionCatalogo(unittest.TestCase):  # F1: insercion sobre el list del catalogo
+
+    def test_vacio(self):
+        catalogo = []
+        _insertion_sort(catalogo, key=_por_id)
+        self.assertEqual(catalogo, [])
+
+    def test_un_elemento(self):
+        catalogo = _catalogo(["C001"])
+        _insertion_sort(catalogo, key=_por_id)
+        self.assertEqual(_ids(catalogo), ["C001"])
+
+    def test_desordenado_anexo_b(self):
+        catalogo = _catalogo(["C007", "C002", "C005", "C001", "C008", "C004", "C006", "C003"])  # orden del csv
+        _insertion_sort(catalogo, key=_por_id)
+        self.assertEqual(_ids(catalogo), ["C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008"])
+
+    def test_ya_ordenado(self):
+        catalogo = _catalogo(["C001", "C002", "C003"])
+        _insertion_sort(catalogo, key=_por_id)
+        self.assertEqual(_ids(catalogo), ["C001", "C002", "C003"])
+
+    def test_orden_inverso(self):
+        catalogo = _catalogo(["C004", "C003", "C002", "C001"])
+        _insertion_sort(catalogo, key=_por_id)
+        self.assertEqual(_ids(catalogo), ["C001", "C002", "C003", "C004"])
+
+    def test_estable_con_claves_repetidas(self):
+        catalogo = [Cancion("C010", "A", "X", 200), Cancion("C020", "B", "X", 150),
+                    Cancion("C030", "C", "X", 200), Cancion("C040", "D", "X", 150)]
+        _insertion_sort(catalogo, key=lambda c: c.duracion)
+        self.assertEqual(_ids(catalogo), ["C020", "C040", "C010", "C030"])  # los iguales no cambian de orden
+
+    def test_estable_todas_iguales(self):
+        catalogo = _catalogo(["C003", "C001", "C002"])  # todas duran 180
+        _insertion_sort(catalogo, key=lambda c: c.duracion)
+        self.assertEqual(_ids(catalogo), ["C003", "C001", "C002"])
+
+    def test_cargar_catalogo_anexo_b(self):
+        catalogo = cargar_catalogo(RAIZ + "/datos/catalogo_anexoB.csv")
+        self.assertEqual(_ids(catalogo), ["C001", "C002", "C003", "C004", "C005", "C006", "C007", "C008"])
+        self.assertEqual(catalogo[6].titulo, "Río de invierno")  # se lee bien en utf-8
+        self.assertEqual(catalogo[5].duracion, 305)  # la duracion se guarda como entero
 
 
 if __name__ == "__main__":
