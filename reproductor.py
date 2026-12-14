@@ -238,10 +238,37 @@ class Reproductor:
             self.actual = nodo
 
     def _pedir(self, id_cancion):
-        pass
+        """
+        Encola una petición si la canción existe en el catálogo.
+        Regla 6: comprueba con búsqueda en catálogo antes de encolar.
+        Complejidad temporal: O(n) por la búsqueda + O(1) por encolar.
+        """
+        if not id_cancion:
+            print("Error: falta el id de la canción")
+            return
+        cancion = self._buscar_catalogo(id_cancion)
+        if cancion is None:
+            print(f"Error: {id_cancion} no existe en el catálogo")
+            return
+        self.peticiones.encolar(cancion)
+        print(f"Petición registrada: {id_cancion} (en cola: {len(self.peticiones)})")
 
     def _procesar(self):
-        pass
+        """
+        Vacía la cola de peticiones añadiendo cada canción al final de la lista.
+        Regla 1: si la lista estaba vacía, la primera procesada pasa a ser actual.
+        Complejidad temporal: O(k) siendo k el número de peticiones.
+        """
+        k = len(self.peticiones)
+        primera = self.lista.n == 0
+        while not self.peticiones.es_vacia():
+            cancion = self.peticiones.desencolar()
+            nodo = self.lista.insertar_final(cancion)
+            # Regla 1: si la lista estaba vacía, la primera canción pasa a ser actual.
+            if primera:
+                self.actual = nodo
+                primera = False
+        print(f"Procesadas {k} peticiones")
 
     def _ir_a(self, id_cancion):
         pass
