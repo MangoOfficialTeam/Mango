@@ -163,10 +163,34 @@ class Reproductor:
             pos += 1
 
     def _siguiente(self):
-        pass
+        """
+        Avanza a la siguiente canción.
+        Regla 3: si ya es la última, no mueve la actual ni apila en el historial.
+        Complejidad temporal: O(1).
+        """
+        if self.actual is None:
+            print("Lista vacía")
+            return
+        if self.actual.sig is not None:
+            self._suena(self.actual.sig)
+        else:
+            # Regla 3: en el extremo no se apila.
+            print(f"Fin de la lista. Sigue sonando: {self.actual.dato}")
 
     def _anterior(self):
-        pass
+        """
+        Retrocede a la canción anterior.
+        Regla 3: si ya es la primera, no mueve la actual ni apila en el historial.
+        Complejidad temporal: O(1).
+        """
+        if self.actual is None:
+            print("Lista vacía")
+            return
+        if self.actual.ant is not None:
+            self._suena(self.actual.ant)
+        else:
+            # Regla 3: en el extremo no se apila.
+            print(f"Inicio de la lista. Sigue sonando: {self.actual.dato}")
 
     def _eliminar(self):
         pass
