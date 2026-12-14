@@ -271,7 +271,19 @@ class Reproductor:
         print(f"Procesadas {k} peticiones")
 
     def _ir_a(self, id_cancion):
-        pass
+        """
+        Búsqueda secuencial en la lista. Salta a la primera aparición del id.
+        Regla 7: se permiten canciones repetidas; IR_A va a la primera.
+        Complejidad temporal: O(n).
+        """
+        if not id_cancion:
+            print("Error: falta el id de la canción")
+            return
+        nodo = self.lista.buscar(id_cancion)
+        if nodo is None:
+            print(f"{id_cancion} no está en la lista")
+        else:
+            self._suena(nodo)
 
     def _buscar_artista(self, nombre):
         pass
