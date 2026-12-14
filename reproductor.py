@@ -217,7 +217,25 @@ class Reproductor:
             print("Lista vacía")
 
     def _deshacer(self):
-        pass
+        """
+        Deshace la última eliminación reinsertando la canción en su posición original.
+        Regla 5: si pos >= len(lista) inserta al final. No cambia actual salvo lista vacía.
+        Posición guardada en 0-based, mensaje en 1-based (pos + 1).
+        Complejidad temporal: O(n) por insertar_en().
+        """
+        if self.deshacer.es_vacia():
+            print("Nada que deshacer")
+            return
+        cancion, pos = self.deshacer.desapilar()
+        lista_vacia = self.lista.n == 0
+        if pos >= self.lista.n:
+            nodo = self.lista.insertar_final(cancion)
+        else:
+            nodo = self.lista.insertar_en(pos, cancion)
+        print(f"Restaurada: {cancion} en posición {pos + 1}")
+        # Regla 5: solo cambia actual si la lista estaba vacía.
+        if lista_vacia:
+            self.actual = nodo
 
     def _pedir(self, id_cancion):
         pass
