@@ -77,6 +77,20 @@ class Reproductor:
             print(f"Comando desconocido: {comando}")
 
     # ------------------------------------------------------------------
+    # Helpers internos
+    # ------------------------------------------------------------------
+
+    def _suena(self, nodo):
+        """
+        Regla 2: el nodo pasa a ser actual, se apila en el historial y se anuncia.
+        Precondición: nodo no es None.
+        Complejidad temporal: O(1).
+        """
+        self.actual = nodo
+        self.historial.apilar(nodo.dato)
+        print(f"Sonando: {nodo.dato}")
+
+    # ------------------------------------------------------------------
     # Comandos (stubs — se implementan en commits sucesivos)
     # ------------------------------------------------------------------
 
