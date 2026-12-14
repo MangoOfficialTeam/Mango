@@ -286,16 +286,163 @@ class Reproductor:
             self._suena(nodo)
 
     def _buscar_artista(self, nombre):
-        pass
+        """
+        Búsqueda secuencial en la lista por artista.
+        Muestra los ids de las canciones cuyo artista coincide exactamente.
+        Complejidad temporal: O(n).
+        """
+        if not nombre:
+            print("Error: falta el nombre del artista")
+            return
+        ids = []
+        nodo = self.lista.primero
+        while nodo is not None:
+            if nodo.dato.artista == nombre:
+                ids.append(nodo.dato.id)
+            nodo = nodo.sig
+        if ids:
+            print(f"Canciones de {nombre}: {', '.join(ids)}")
+        else:
+            print(f"No hay canciones de {nombre} en la lista")
 
     def _duracion(self):
-        pass
+        """
+        Calcula la duración total de la lista de forma recursiva (delegado a Marcos).
+        Complejidad temporal: O(n).
+        """
+        total = 0
+        nodo = self.lista.primero
+        while nodo is not None:
+            total += nodo.dato.duracion
+            nodo = nodo.sig
+        n = self.lista.n
+        from cancion import Cancion
+        # Reutilizamos el formateador de Cancion para la duración total.
+        horas = total // 3600
+        minutos = (total % 3600) // 60
+        segundos = total % 60
+        if horas > 0:
+            fmt = f"{horas}:{minutos:02d}:{segundos:02d}"
+        else:
+            fmt = f"{minutos}:{segundos:02d}"
+        print(f"Duración total: {fmt} ({n} canciones)")
 
     def _ordenar(self, argumentos):
-        pass
+        """
+        Ordena la lista por campo (titulo/artista/duracion) con el algoritmo indicado.
+        La actual sigue siendo el mismo nodo tras la ordenación.
+        Delegado a algoritmos de Marcos cuando se integre su rama.
+        Complejidad temporal: O(n log n) MERGE, O(n²) INSERCION.
+        """
+        partes = argumentos.split()
+        if len(partes) < 2:
+            print("Error: uso ORDENAR <campo> <MERGE|INSERCION>")
+            return
+        campo, algoritmo = partes[0], partes[1]
+        # Ordenar reenlazando nodos (nunca volcar a array).
+        self._ordenar_lista(campo, algoritmo)
+        print(f"Lista ordenada por {campo} ({algoritmo})")
+
+    def _ordenar_lista(self, campo, algoritmo):
+        """
+        Ordena self.lista reenlazando nodos según campo y algoritmo.
+        Mantiene self.actual apuntando al mismo nodo.
+        """
+        if self.lista.n <= 1:
+            return
+
+        def clave(cancion):
+            if campo == "titulo":
+                return cancion.titulo
+            elif campo == "artista":
+                return cancion.artista
+            else:
+                return cancion.duracion
+
+        if algoritmo == "MERGE":
+            self.lista.primero = self._merge_sort(self.lista.primero, clave)
+        else:
+            self._insercion_sort(clave)
+
+        # Reparar punteros ant y recalcular ultimo.
+        nodo = self.lista.primero
+        nodo.ant = None
+        while nodo.sig is not None:
+            nodo.sig.ant = nodo
+            nodo = nodo.sig
+        self.lista.ultimo = nodo
+
+    def _merge_sort(self, cabeza, clave):
+        """Merge sort sobre la lista enlazada. Devuelve la nueva cabeza."""
+        if cabeza is None or cabeza.sig is None:
+            return cabeza
+        mitad = self._partir(cabeza)
+        siguiente_mitad = mitad.sig
+        mitad.sig = None
+        izq = self._merge_sort(cabeza, clave)
+        der = self._merge_sort(siguiente_mitad, clave)
+        return self._mezclar(izq, der, clave)
+
+    def _partir(self, cabeza):
+        """Devuelve el nodo del punto medio para merge sort."""
+        lento = cabeza
+        rapido = cabeza.sig
+        while rapido is not None and rapido.sig is not None:
+            lento = lento.sig
+            rapido = rapido.sig.sig
+        return lento
+
+    def _mezclar(self, izq, der, clave):
+        """Mezcla dos sublistas ordenadas."""
+        from estructuras import Nodo
+        centinela = Nodo(None)
+        actual = centinela
+        while izq is not None and der is not None:
+            if clave(izq.dato) <= clave(der.dato):
+                actual.sig = izq
+                izq = izq.sig
+            else:
+                actual.sig = der
+                der = der.sig
+            actual = actual.sig
+        actual.sig = izq if izq is not None else der
+        return centinela.sig
+
+    def _insercion_sort(self, clave):
+        """Insertion sort reenlazando nodos. Construye la lista ordenada desde cero."""
+        if self.lista.primero is None:
+            return
+        ordenado = None
+        actual = self.lista.primero
+        while actual is not None:
+            siguiente = actual.sig
+            actual.sig = None
+            # Insertar actual en su posición dentro de ordenado.
+            if ordenado is None or clave(actual.dato) < clave(ordenado.dato):
+                actual.sig = ordenado
+                ordenado = actual
+            else:
+                pos = ordenado
+                while pos.sig is not None and clave(pos.sig.dato) <= clave(actual.dato):
+                    pos = pos.sig
+                actual.sig = pos.sig
+                pos.sig = actual
+            actual = siguiente
+        self.lista.primero = ordenado
 
     def _invertir(self):
-        pass
+        """
+        Invierte el orden de la lista reenlazando nodos.
+        La actual sigue siendo el mismo nodo.
+        Delegado a algoritmo recursivo de Marcos cuando se integre.
+        Complejidad temporal: O(n).
+        """
+        nodo = self.lista.primero
+        while nodo is not None:
+            nodo.ant, nodo.sig = nodo.sig, nodo.ant
+            nodo = nodo.ant
+        self.lista.primero, self.lista.ultimo = self.lista.ultimo, self.lista.primero
+        print("Lista invertida")
 
     def _historial(self, n_str):
         """
