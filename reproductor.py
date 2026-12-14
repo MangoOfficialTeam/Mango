@@ -126,7 +126,24 @@ class Reproductor:
             self.actual = nodo
 
     def _insertar(self, id_cancion):
-        pass
+        """
+        Inserta la canción justo después de la actual.
+        Si la lista está vacía, la inserta como única y pasa a ser actual (regla 1).
+        Complejidad temporal: O(n) por la búsqueda en catálogo.
+        """
+        if not id_cancion:
+            print("Error: falta el id de la canción")
+            return
+        cancion = self._buscar_catalogo(id_cancion)
+        if cancion is None:
+            print(f"Error: {id_cancion} no existe en el catálogo")
+            return
+        lista_vacia = self.lista.n == 0
+        nodo = self.lista.insertar_despues(self.actual, cancion)
+        print(f"Insertada tras la actual: {cancion}")
+        # Regla 1: primera canción pasa a ser actual sin apilarse en el historial.
+        if lista_vacia:
+            self.actual = nodo
 
     def _mostrar(self):
         """
