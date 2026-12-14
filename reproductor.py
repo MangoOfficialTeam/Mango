@@ -1,11 +1,17 @@
+from estructuras import Pila, Cola
+
+
 class Reproductor:
     """
     Reproductor de música por consola.
 
     Estado:
-        catalogo  -- list de Cancion ordenada por id (no cambia tras la carga).
-        lista     -- ListaDoble de canciones que van a sonar (pendiente de integrar con Marcos).
-        actual    -- Nodo de la lista que suena ahora mismo, o None.
+        catalogo   -- list de Cancion ordenada por id (no cambia tras la carga).
+        lista      -- ListaDoble de canciones que van a sonar (pendiente de integrar con Marcos).
+        actual     -- Nodo de la lista que suena ahora mismo, o None.
+        historial  -- Pila de Cancion; la más reciente en la cima (regla 2).
+        deshacer   -- Pila de pares (Cancion, posicion_0based) de las eliminadas (regla 4).
+        peticiones -- Cola de Cancion; orden de llegada (regla 6).
     """
 
     def __init__(self, catalogo):
@@ -15,6 +21,9 @@ class Reproductor:
         self.catalogo = catalogo
         self.lista = None   # TODO: sustituir por ListaDoble() cuando se integre la rama de Marcos
         self.actual = None
+        self.historial = Pila()
+        self.deshacer = Pila()
+        self.peticiones = Cola()
 
     # ------------------------------------------------------------------
     # Punto de entrada principal
