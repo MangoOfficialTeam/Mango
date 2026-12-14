@@ -193,7 +193,28 @@ class Reproductor:
             print(f"Inicio de la lista. Sigue sonando: {self.actual.dato}")
 
     def _eliminar(self):
-        pass
+        """
+        Elimina la canción actual de la lista.
+        Regla 4: guarda (cancion, posicion_0based) en deshacer ANTES de borrar.
+        Nueva actual: siguiente → anterior → None.
+        Complejidad temporal: O(n) por indice().
+        """
+        if self.actual is None:
+            print("Lista vacía")
+            return
+        # Calcular posición 0-based antes de borrar.
+        pos = self.lista.indice(self.actual)
+        # Apilar en deshacer antes de modificar la lista.
+        self.deshacer.apilar((self.actual.dato, pos))
+        # Decidir nueva actual: siguiente, si no anterior, si no ninguna.
+        nuevo = self.actual.sig if self.actual.sig is not None else self.actual.ant
+        print(f"Eliminada: {self.actual.dato}")
+        self.lista.eliminar(self.actual)
+        if nuevo is not None:
+            self._suena(nuevo)
+        else:
+            self.actual = None
+            print("Lista vacía")
 
     def _deshacer(self):
         pass
