@@ -298,4 +298,27 @@ class Reproductor:
         pass
 
     def _historial(self, n_str):
-        pass
+        """
+        Muestra las últimas n canciones del historial sin destruirlo.
+        Regla 9: usa una pila auxiliar para restaurar el historial al terminar.
+        Si n es mayor que el historial, muestra todas.
+        Complejidad temporal: O(n).
+        """
+        try:
+            n = int(n_str)
+        except (ValueError, TypeError):
+            n = len(self.historial)
+
+        aux = Pila()
+        canciones = []
+        # Sacar hasta n canciones del historial al auxiliar.
+        while not self.historial.es_vacia() and len(canciones) < n:
+            c = self.historial.desapilar()
+            canciones.append(c)
+            aux.apilar(c)
+        # Restaurar el historial vaciando el auxiliar.
+        while not aux.es_vacia():
+            self.historial.apilar(aux.desapilar())
+
+        ids = ", ".join(c.id for c in canciones)
+        print(f"Historial (últimas {len(canciones)}): {ids}")
