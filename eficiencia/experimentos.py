@@ -1,0 +1,106 @@
+# experimentos.py - parte G2 (eficiencia)
+# se ejecuta desde la raiz del proyecto: python eficiencia/experimentos.py
+
+import random
+import sys
+import time
+
+RAIZ = __file__.replace("\\", "/").rsplit("/", 2)[0]  # carpeta padre de eficiencia/
+sys.path.insert(0, RAIZ)  # asi se pueden importar los modulos del proyecto
+
+import algoritmos
+from cancion import Cancion
+from estructuras import ListaDoble
+
+TAMANOS = [500, 1000, 2000, 4000, 8000]
+REPETICIONES = 5
+SEMILLA = 2026  # fija para medir siempre los mismos datos
+
+
+def medir(funcion, preparar=None, repeticiones=REPETICIONES):
+    """Tiempo medio en segundos de funcion.
+    Si hay preparar se llama antes, fuera del cronometro, y lo que devuelve se le pasa a funcion.
+    """
+    total = 0.0
+    for _ in range(repeticiones):
+        datos = None
+        if preparar is not None:
+            datos = preparar()  # esto no cuenta en el tiempo
+        inicio = time.perf_counter()
+        if preparar is None:
+            funcion()
+        else:
+            funcion(datos)
+        total += time.perf_counter() - inicio
+    return total / repeticiones
+
+
+def razon(tiempos, i):
+    """t(n) / t(n anterior). Como n se duplica, O(n) da mas o menos x2 y O(n^2) da x4."""
+    if i == 0 or tiempos[i - 1] == 0:
+        return "-"
+    return "x%.2f" % (tiempos[i] / tiempos[i - 1])
+
+
+def id_existente(k):
+    return "C%07d" % (2 * k)  # pares: son los que estan en el catalogo
+
+
+def id_inexistente(k):
+    return "C%07d" % (2 * k + 1)  # impares: no estan nunca
+
+
+def cancion_aleatoria(gen, id_cancion):
+    titulo = "Tema %05d" % gen.randrange(100000)
+    artista = "Artista %02d" % gen.randrange(50)  # 50 artistas, asi hay muchos repetidos
+    duracion = gen.randrange(60, 600)  # entre 1:00 y 9:59
+    return Cancion(id_cancion, titulo, artista, duracion)
+
+
+def generar_catalogo(gen, m):
+    """Catalogo de m canciones, ya ordenado por id (como lo deja cargar_catalogo)."""
+    catalogo = []
+    for k in range(m):
+        catalogo.append(cancion_aleatoria(gen, id_existente(k)))
+    return catalogo
+
+
+def generar_lista(canciones):
+    lista = ListaDoble()
+    for c in canciones:
+        lista.insertar_final(c)
+    return lista
+
+
+def imprimir_tabla(titulo, cabeceras, filas):
+    """Imprime la tabla por pantalla y la devuelve en Markdown para pegarla en el informe."""
+    anchos = []
+    for cab in cabeceras:
+        anchos.append(len(cab))
+    for fila in filas:
+        for j in range(len(fila)):
+            if len(fila[j]) > anchos[j]:
+                anchos[j] = len(fila[j])
+
+    print()
+    print(titulo)
+    print("  ".join(cabeceras[j].rjust(anchos[j]) for j in range(len(cabeceras))))
+    print("  ".join("-" * a for a in anchos))
+    for fila in filas:
+        print("  ".join(fila[j].rjust(anchos[j]) for j in range(len(fila))))
+
+    md = "### " + titulo + "\n\n"
+    md += "| " + " | ".join(cabeceras) + " |\n"
+    md += "|" + "---:|" * len(cabeceras) + "\n"  # numeros alineados a la derecha
+    for fila in filas:
+        md += "| " + " | ".join(fila) + " |\n"
+    return md
+
+
+def main():
+    print("Experimentos de eficiencia - ListaSonora")
+    print("Tamaños:", TAMANOS, "- repeticiones:", REPETICIONES)
+
+
+if __name__ == "__main__":
+    main()
