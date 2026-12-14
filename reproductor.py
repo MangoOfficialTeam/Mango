@@ -1,4 +1,4 @@
-from estructuras import Pila, Cola
+from estructuras import Pila, Cola, ListaDoble
 
 
 class Reproductor:
@@ -7,7 +7,7 @@ class Reproductor:
 
     Estado:
         catalogo   -- list de Cancion ordenada por id (no cambia tras la carga).
-        lista      -- ListaDoble de canciones que van a sonar (pendiente de integrar con Marcos).
+        lista      -- ListaDoble de canciones que van a sonar.
         actual     -- Nodo de la lista que suena ahora mismo, o None.
         historial  -- Pila de Cancion; la más reciente en la cima (regla 2).
         deshacer   -- Pila de pares (Cancion, posicion_0based) de las eliminadas (regla 4).
@@ -19,7 +19,7 @@ class Reproductor:
         Precondición: catalogo es una list de Cancion ordenada por id.
         """
         self.catalogo = catalogo
-        self.lista = None   # TODO: sustituir por ListaDoble() cuando se integre la rama de Marcos
+        self.lista = ListaDoble()
         self.actual = None
         self.historial = Pila()
         self.deshacer = Pila()
@@ -90,18 +90,60 @@ class Reproductor:
         self.historial.apilar(nodo.dato)
         print(f"Sonando: {nodo.dato}")
 
+    def _buscar_catalogo(self, id_cancion):
+        """
+        Búsqueda lineal en el catálogo por id. Devuelve la Cancion o None.
+        TODO: reemplazar por busqueda_binaria_iter de dreya cuando se integre.
+        Complejidad temporal: O(n).
+        """
+        for cancion in self.catalogo:
+            if cancion.id == id_cancion:
+                return cancion
+        return None
+
     # ------------------------------------------------------------------
-    # Comandos (stubs — se implementan en commits sucesivos)
+    # Comandos
     # ------------------------------------------------------------------
 
     def _agregar(self, id_cancion):
-        pass
+        """
+        Añade la canción al final de la lista.
+        Regla 1: si la lista estaba vacía, la canción pasa a ser actual sin apilarse.
+        Complejidad temporal: O(n) por la búsqueda en catálogo.
+        """
+        if not id_cancion:
+            print("Error: falta el id de la canción")
+            return
+        cancion = self._buscar_catalogo(id_cancion)
+        if cancion is None:
+            print(f"Error: {id_cancion} no existe en el catálogo")
+            return
+        lista_vacia = self.lista.n == 0
+        nodo = self.lista.insertar_final(cancion)
+        print(f"Añadida: {cancion}")
+        # Regla 1: primera canción pasa a ser actual sin apilarse en el historial.
+        if lista_vacia:
+            self.actual = nodo
 
     def _insertar(self, id_cancion):
         pass
 
     def _mostrar(self):
-        pass
+        """
+        Muestra la lista numerada. '*' marca la actual, dos espacios el resto.
+        Complejidad temporal: O(n).
+        """
+        if self.lista.n == 0:
+            print("(lista vacía)")
+            return
+        print(f"Lista ({self.lista.n} canciones):")
+        nodo = self.lista.primero
+        pos = 1
+        while nodo is not None:
+            marca = "* " if nodo is self.actual else "  "
+            print(f"{marca}{pos}. {nodo.dato}")
+            nodo = nodo.sig
+            pos += 1
 
     def _siguiente(self):
         pass
