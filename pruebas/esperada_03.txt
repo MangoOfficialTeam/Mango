@@ -1,0 +1,26 @@
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> HISTORIAL 5
+Historial (últimas 0): 
+> SIGUIENTE
+Fin de la lista. Sigue sonando: C002 Luz de marzo - Los Faros (3:32)
+> HISTORIAL 5
+Historial (últimas 0): 
+> ANTERIOR
+Inicio de la lista. Sigue sonando: C002 Luz de marzo - Los Faros (3:32)
+> HISTORIAL 5
+Historial (últimas 0): 
+> AGREGAR C005
+Añadida: C005 Kilómetro cero - Nube Alta (3:18)
+> SIGUIENTE
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> SIGUIENTE
+Fin de la lista. Sigue sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> HISTORIAL 5
+Historial (últimas 1): C005
+> ANTERIOR
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> ANTERIOR
+Inicio de la lista. Sigue sonando: C002 Luz de marzo - Los Faros (3:32)
+> HISTORIAL 5
+Historial (últimas 2): C002, C005
