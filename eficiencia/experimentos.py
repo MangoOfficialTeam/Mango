@@ -10,10 +10,12 @@ sys.path.insert(0, RAIZ)  # asi se pueden importar los modulos del proyecto
 
 import algoritmos
 from cancion import Cancion
+from catalogo import buscar_cancion, buscar_cancion_rec
 from estructuras import ListaDoble
 
 TAMANOS = [500, 1000, 2000, 4000, 8000]
 REPETICIONES = 5
+BUSQUEDAS = 1000  # una sola busqueda es demasiado rapida para medirla
 SEMILLA = 2026  # fija para medir siempre los mismos datos
 
 
@@ -97,9 +99,44 @@ def imprimir_tabla(titulo, cabeceras, filas):
     return md
 
 
+def buscar_todos(buscar, catalogo, ids):
+    for id_cancion in ids:
+        buscar(catalogo, id_cancion)
+
+
+def tabla_busquedas(titulo, generar_id):
+    """Mide las tres busquedas con BUSQUEDAS ids sacados de generar_id."""
+    gen = random.Random(SEMILLA)
+    funciones = [algoritmos.busqueda_secuencial, buscar_cancion, buscar_cancion_rec]
+    tiempos = [[], [], []]  # una lista por funcion, en el mismo orden
+    filas = []
+    for i in range(len(TAMANOS)):
+        m = TAMANOS[i]
+        catalogo = generar_catalogo(gen, m)
+        ids = [generar_id(gen.randrange(m)) for _ in range(BUSQUEDAS)]  # los mismos para las tres
+        fila = [str(m)]
+        for j in range(len(funciones)):
+            t = medir(lambda: buscar_todos(funciones[j], catalogo, ids))
+            tiempos[j].append(t)
+            fila.append("%.3f" % (t * 1000))  # en milisegundos
+            fila.append(razon(tiempos[j], i))
+        filas.append(fila)
+    cabeceras = ["m", "secuencial (ms)", "razon", "binaria it. (ms)", "razon", "binaria rec. (ms)", "razon"]
+    return imprimir_tabla(titulo, cabeceras, filas)
+
+
+def experimento_1():
+    """Busqueda secuencial O(m) contra binaria O(log m) en el catalogo."""
+    md = tabla_busquedas("Experimento 1a: %d ids que existen" % BUSQUEDAS, id_existente)
+    md += "\n"
+    md += tabla_busquedas("Experimento 1b: %d ids que no existen" % BUSQUEDAS, id_inexistente)
+    return md
+
+
 def main():
     print("Experimentos de eficiencia - ListaSonora")
     print("Tamaños:", TAMANOS, "- repeticiones:", REPETICIONES)
+    experimento_1()
 
 
 if __name__ == "__main__":
