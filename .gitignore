@@ -3,5 +3,5 @@ __pycache__/
 *.pyo
 .DS_Store
 informe.pdf
-b3/
+b3/*.pdf
 *.zip
