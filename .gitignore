@@ -5,3 +5,7 @@ __pycache__/
 informe.pdf
 b3/*.pdf
 *.zip
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
