@@ -1,0 +1,23 @@
+> REPRODUCIR C002
+Comando desconocido: REPRODUCIR
+> PAUSAR
+Comando desconocido: PAUSAR
+> VOLUMEN 50
+Comando desconocido: VOLUMEN
+> AGREGAR
+Error: falta el id de la canción
+> INSERTAR
+Error: falta el id de la canción
+> PEDIR
+Error: falta el id de la canción
+> IR_A
+Error: falta el id de la canción
+> BUSCAR_ARTISTA
+Error: falta el nombre del artista
+> ORDENAR titulo
+Error: uso ORDENAR <campo> <MERGE|INSERCION>
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> MOSTRAR
+Lista (1 canciones):
+* 1. C002 Luz de marzo - Los Faros (3:32)
