@@ -38,14 +38,21 @@ def medir(funcion, repeticiones):
     return (time.perf_counter() - inicio) / repeticiones
 
 
-def lote_busquedas(funcion, catalogo, cantidad_busquedas=1000):
-    """Busca 500 identificadores existentes y 500 inexistentes."""
+def generar_ids_busqueda(cantidad_catalogo, cantidad_busquedas=1000):
+    """Prepara búsquedas reproducibles, alternando aciertos y fallos."""
+    if cantidad_catalogo <= 0:
+        raise ValueError("El catálogo debe contener canciones")
     generador = random.Random(SEMILLA)
-    for i in range(cantidad_busquedas):
-        if i % 2 == 0:
-            identificador = f"C{generador.randrange(len(catalogo)):06d}"
-        else:
-            identificador = f"X{i:06d}"
+    return tuple(
+        f"C{generador.randrange(cantidad_catalogo):06d}" if i % 2 == 0
+        else f"X{i:06d}"
+        for i in range(cantidad_busquedas)
+    )
+
+
+def lote_busquedas(funcion, catalogo, identificadores):
+    """Ejecuta el mismo lote de identificadores para cada algoritmo."""
+    for identificador in identificadores:
         funcion(catalogo, identificador)
 
 
@@ -108,8 +115,9 @@ def main():
     print(f"{'Canciones':>10} {'Secuencial':>14} {'Binaria':>14}")
     for cantidad in TAMANOS:
         catalogo = generar_canciones(cantidad)
-        secuencial = medir(lambda: lote_busquedas(busqueda_secuencial, catalogo), 3)
-        binaria = medir(lambda: lote_busquedas(buscar_cancion, catalogo), 3)
+        identificadores = generar_ids_busqueda(cantidad)
+        secuencial = medir(lambda: lote_busquedas(busqueda_secuencial, catalogo, identificadores), 3)
+        binaria = medir(lambda: lote_busquedas(buscar_cancion, catalogo, identificadores), 3)
         print(f"{cantidad:>10} {secuencial * 1000:>14.3f} {binaria * 1000:>14.3f}")
 
 

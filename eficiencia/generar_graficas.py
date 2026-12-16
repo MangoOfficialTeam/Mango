@@ -4,7 +4,7 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from experimentos import (TAMANOS, generar_canciones, lote_busquedas, medir,
+from experimentos import (TAMANOS, generar_canciones, generar_ids_busqueda, lote_busquedas, medir,
                           busqueda_secuencial, buscar_cancion, medir_ordenacion,
                           ordenar_insercion, mergesort, crear_lista)
 
@@ -28,8 +28,9 @@ def main():
     iterativa, recursiva = [], []
     for n in TAMANOS:
         catalogo = generar_canciones(n)
-        secuencial.append(medir(lambda: lote_busquedas(busqueda_secuencial, catalogo), 3) * 1000)
-        binaria.append(medir(lambda: lote_busquedas(buscar_cancion, catalogo), 3) * 1000)
+        identificadores = generar_ids_busqueda(n)
+        secuencial.append(medir(lambda: lote_busquedas(busqueda_secuencial, catalogo, identificadores), 3) * 1000)
+        binaria.append(medir(lambda: lote_busquedas(buscar_cancion, catalogo, identificadores), 3) * 1000)
         for orden, (insercion, mezcla) in ordenaciones.items():
             insercion.append(medir_ordenacion(catalogo, orden, ordenar_insercion))
             mezcla.append(medir_ordenacion(catalogo, orden, mergesort))
