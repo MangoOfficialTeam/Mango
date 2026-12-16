@@ -16,6 +16,7 @@ from estructuras import ListaDoble
 TAMANOS = [500, 1000, 2000, 4000, 8000]
 REPETICIONES = 5
 BUSQUEDAS = 1000  # una sola busqueda es demasiado rapida para medirla
+INSERCIONES = 100  # pocas, para que n casi no cambie mientras se mide
 SEMILLA = 2026  # fija para medir siempre los mismos datos
 
 
@@ -133,10 +134,51 @@ def experimento_1():
     return md
 
 
+def preparar_lista_doble(canciones):
+    """Devuelve la lista y su nodo central. Buscar el centro es O(n), por eso no se mide."""
+    lista = generar_lista(canciones)
+    nodo = lista.primero
+    for _ in range(len(canciones) // 2 - 1):
+        nodo = nodo.sig
+    return lista, nodo
+
+
+def insertar_en_lista_doble(datos, cancion):
+    lista, nodo = datos
+    for _ in range(INSERCIONES):
+        lista.insertar_despues(nodo, cancion)
+
+
+def insertar_en_list(lista, cancion, medio):
+    for _ in range(INSERCIONES):
+        lista.insert(medio, cancion)  # mueve los punteros que hay detras del hueco
+
+
+def experimento_4():
+    """Insertar en medio: insertar_despues O(1) contra list.insert O(n)."""
+    gen = random.Random(SEMILLA)
+    nueva = cancion_aleatoria(gen, id_inexistente(0))
+    t_doble = []
+    t_list = []
+    filas = []
+    for i in range(len(TAMANOS)):
+        n = TAMANOS[i]
+        canciones = generar_catalogo(gen, n)
+        t_doble.append(medir(lambda datos: insertar_en_lista_doble(datos, nueva),
+                             lambda: preparar_lista_doble(canciones), 50))
+        t_list.append(medir(lambda datos: insertar_en_list(datos, nueva, n // 2),
+                            lambda: canciones[:], 50))  # copia nueva en cada repeticion
+        filas.append([str(n), "%.2f" % (t_doble[i] * 1000000), razon(t_doble, i),
+                      "%.2f" % (t_list[i] * 1000000), razon(t_list, i)])
+    cabeceras = ["n", "insertar_despues (us)", "razon", "list.insert (us)", "razon"]
+    return imprimir_tabla("Experimento 4: %d inserciones en medio" % INSERCIONES, cabeceras, filas)
+
+
 def main():
     print("Experimentos de eficiencia - ListaSonora")
     print("Tamaños:", TAMANOS, "- repeticiones:", REPETICIONES)
     experimento_1()
+    experimento_4()
 
 
 if __name__ == "__main__":
