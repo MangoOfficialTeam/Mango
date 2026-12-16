@@ -85,6 +85,24 @@ def experimento_ordenacion():
             print(f"{cantidad:>10} {orden:>10} {insercion:>12.6f} {mezcla:>12.6f}")
 
 
+def experimento_duracion():
+    print("\nDuración total iterativa y recursiva (microsegundos)")
+    print(f"{'Canciones':>10} {'Iterativa':>12} {'Recursiva':>12}")
+    fallo = False
+    for cantidad in TAMANOS:
+        lista = crear_lista(generar_canciones(cantidad), "ordenado")
+        iterativa = medir(lista.duracion_total, 10) * 1000000
+        try:
+            recursiva = medir(lista.duracion_total_rec, 10) * 1000000
+            resultado = f"{recursiva:.3f}"
+        except RecursionError:
+            resultado = "RecursionError"
+            if not fallo:
+                print(f"Primer fallo observado con {cantidad} canciones (límite {sys.getrecursionlimit()}).")
+                fallo = True
+        print(f"{cantidad:>10} {iterativa:>12.3f} {resultado:>14}")
+
+
 def main():
     print("Búsquedas en el catálogo (media por búsqueda en microsegundos)")
     print(f"{'Canciones':>10} {'Secuencial':>14} {'Binaria':>14}")
@@ -98,3 +116,4 @@ def main():
 if __name__ == "__main__":
     main()
     experimento_ordenacion()
+    experimento_duracion()
