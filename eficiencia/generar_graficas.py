@@ -8,7 +8,7 @@ from experimentos import (TAMANOS, generar_canciones, generar_ids_busqueda, lote
                           busqueda_secuencial, buscar_cancion, medir_ordenacion,
                           ordenar_insercion, mergesort, crear_lista)
 
-DESTINO = sys.path[0] + '/graficas/'
+DESTINO = __file__.replace('\\', '/').rsplit('/', 1)[0] + '/graficas/'
 
 
 def guardar(nombre, titulo, ylabel):
@@ -49,6 +49,8 @@ def main():
     guardar('ordenaciones.png', 'Ordenación de la lista enlazada', 'Segundos')
     plt.plot(TAMANOS, iterativa, marker='o', label='Iterativa')
     plt.plot(TAMANOS, recursiva, marker='o', label='Recursiva (hasta el límite)')
+    plt.text(0.02, 0.96, 'Sin punto: límite de recursión alcanzado',
+             transform=plt.gca().transAxes, va='top', fontsize=8)
     guardar('duracion.png', 'Suma de duraciones', 'Microsegundos')
     print(f'Gráficas guardadas en {DESTINO}')
 
