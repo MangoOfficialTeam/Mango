@@ -7,8 +7,9 @@ import time
 # Permite ejecutar el archivo desde la raíz del proyecto.
 sys.path.insert(0, sys.path[0] + "/..")
 from cancion import Cancion
-from algoritmos import busqueda_secuencial
+from algoritmos import busqueda_secuencial, ordenar_insercion, mergesort
 from catalogo import buscar_cancion
+from estructuras import ListaDoble
 
 TAMANOS = (500, 1000, 2000, 4000, 8000)
 SEMILLA = 42
@@ -48,6 +49,42 @@ def lote_busquedas(funcion, catalogo, cantidad_busquedas=1000):
         funcion(catalogo, identificador)
 
 
+def crear_lista(catalogo, orden):
+    """Construye una lista enlazada antes de iniciar el cronómetro."""
+    canciones = catalogo[:]
+    if orden == "aleatorio":
+        random.Random(SEMILLA).shuffle(canciones)
+    lista = ListaDoble()
+    if orden == "inverso":
+        for i in range(len(canciones) - 1, -1, -1):
+            lista.insertar_final(canciones[i])
+    else:
+        for cancion in canciones:
+            lista.insertar_final(cancion)
+    return lista
+
+
+def medir_ordenacion(catalogo, orden, algoritmo, repeticiones=3):
+    total = 0.0
+    for _ in range(repeticiones):
+        lista = crear_lista(catalogo, orden)
+        inicio = time.perf_counter()
+        algoritmo(lista, clave=lambda cancion: cancion.id)
+        total += time.perf_counter() - inicio
+    return total / repeticiones
+
+
+def experimento_ordenacion():
+    print("\nOrdenación de la lista enlazada (segundos)")
+    print(f"{'Canciones':>10} {'Orden':>10} {'Inserción':>12} {'Mergesort':>12}")
+    for cantidad in TAMANOS:
+        catalogo = generar_canciones(cantidad)
+        for orden in ("aleatorio", "ordenado", "inverso"):
+            insercion = medir_ordenacion(catalogo, orden, ordenar_insercion)
+            mezcla = medir_ordenacion(catalogo, orden, mergesort)
+            print(f"{cantidad:>10} {orden:>10} {insercion:>12.6f} {mezcla:>12.6f}")
+
+
 def main():
     print("Búsquedas en el catálogo (media por búsqueda en microsegundos)")
     print(f"{'Canciones':>10} {'Secuencial':>14} {'Binaria':>14}")
@@ -60,3 +97,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    experimento_ordenacion()
