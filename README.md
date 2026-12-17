@@ -17,7 +17,7 @@ El catálogo se carga en un `list` de Python ordenado por `id` (con inserción p
 | Nombre | GitHub |
 |---|---|
 | Marcos de Aza Riesco | [@marcosdeaza](https://github.com/marcosdeaza) |
-| Álvaro Rovira de las Heras | [@Alvaro-Rovira](https://github.com/Alvaro-Rovira) |
+| Álvaro Rovira Valero | [@Alvaro-Rovira](https://github.com/Alvaro-Rovira) |
 | Ange Lucas Benoit | [@dreyaaaaaaaaaaaaa](https://github.com/dreyaaaaaaaaaaaaa) |
 
 ## Estructura del proyecto
