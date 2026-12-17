@@ -1,0 +1,14 @@
+> MOSTRAR
+(lista vacía)
+> SIGUIENTE
+Lista vacía
+> ANTERIOR
+Lista vacía
+> ELIMINAR
+Lista vacía
+> DESHACER
+Nada que deshacer
+> HISTORIAL 3
+Historial (últimas 0): 
+> PROCESAR
+Procesadas 0 peticiones

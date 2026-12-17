@@ -1,0 +1,19 @@
+> PROCESAR
+Procesadas 0 peticiones
+> PEDIR C099
+Error: C099 no existe en el catálogo
+> PEDIR C002
+Petición registrada: C002 (en cola: 1)
+> PEDIR C007
+Petición registrada: C007 (en cola: 2)
+> PEDIR C005
+Petición registrada: C005 (en cola: 3)
+> MOSTRAR
+(lista vacía)
+> PROCESAR
+Procesadas 3 peticiones
+> MOSTRAR
+Lista (3 canciones):
+* 1. C002 Luz de marzo - Los Faros (3:32)
+  2. C007 Río de invierno - Marta Solé (4:05)
+  3. C005 Kilómetro cero - Nube Alta (3:18)

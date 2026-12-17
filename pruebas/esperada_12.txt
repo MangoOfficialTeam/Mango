@@ -1,0 +1,34 @@
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C007
+Añadida: C007 Río de invierno - Marta Solé (4:05)
+> AGREGAR C005
+Añadida: C005 Kilómetro cero - Nube Alta (3:18)
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> SIGUIENTE
+Sonando: C007 Río de invierno - Marta Solé (4:05)
+> SIGUIENTE
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> MOSTRAR
+Lista (4 canciones):
+  1. C002 Luz de marzo - Los Faros (3:32)
+  2. C007 Río de invierno - Marta Solé (4:05)
+* 3. C005 Kilómetro cero - Nube Alta (3:18)
+  4. C001 Faros al norte - Los Faros (4:23)
+> INVERTIR
+Lista invertida
+> MOSTRAR
+Lista (4 canciones):
+  1. C001 Faros al norte - Los Faros (4:23)
+* 2. C005 Kilómetro cero - Nube Alta (3:18)
+  3. C007 Río de invierno - Marta Solé (4:05)
+  4. C002 Luz de marzo - Los Faros (3:32)
+> INVERTIR
+Lista invertida
+> MOSTRAR
+Lista (4 canciones):
+  1. C002 Luz de marzo - Los Faros (3:32)
+  2. C007 Río de invierno - Marta Solé (4:05)
+* 3. C005 Kilómetro cero - Nube Alta (3:18)
+  4. C001 Faros al norte - Los Faros (4:23)
