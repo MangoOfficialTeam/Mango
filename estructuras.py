@@ -167,6 +167,16 @@ class ListaDoble:
         self._invertir_rec(nodo.sig)
         nodo.ant, nodo.sig = nodo.sig, nodo.ant
 
+    def ordenar_insercion(self, clave):
+        """Ordena la lista por clave usando inserción directa (F2). O(n^2)."""
+        from algoritmos import ordenar_insercion as _ins
+        _ins(self, clave)
+
+    def ordenar_merge(self, clave):
+        """Ordena la lista por clave usando mergesort recursivo (F3, D5). O(n log n)."""
+        from algoritmos import mergesort
+        mergesort(self, clave)
+
 
 class _NodoPila:
     def __init__(self, dato, siguiente=None):

@@ -190,7 +190,32 @@ def mergesort(lista, clave=lambda x: x):
     lista.n = mezclada.n
 
 
-# --- búsquedas en el catálogo (list de Python ordenado por id) ---
+# --- búsquedas y ordenación en el catálogo (list de Python ordenado por id) ---
+
+def ordenar_insercion_array(v, clave=lambda x: x):
+    """Insertion sort estable sobre lista Python (F1). O(n^2)."""
+    for i in range(1, len(v)):
+        actual = v[i]
+        j = i - 1
+        while j >= 0 and clave(v[j]) > clave(actual):
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = actual
+
+
+def busqueda_binaria_iter(v, id_cancion):
+    """Búsqueda binaria iterativa en el catálogo ordenado por id (E2). O(log m)."""
+    izq, der = 0, len(v) - 1
+    while izq <= der:
+        mid = (izq + der) // 2
+        if v[mid].id == id_cancion:
+            return v[mid]
+        elif v[mid].id < id_cancion:
+            izq = mid + 1
+        else:
+            der = mid - 1
+    return None
+
 
 def busqueda_secuencial(catalogo, id_cancion):
     """Búsqueda secuencial en el catálogo (E3), solo para compararla con la binaria.
