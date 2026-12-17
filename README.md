@@ -19,6 +19,7 @@ El catálogo se carga en un `list` de Python ordenado por `id` (con inserción p
 | Marcos de Aza Riesco | [@marcosdeaza](https://github.com/marcosdeaza) |
 | Álvaro Rovira Valero | [@Alvaro-Rovira](https://github.com/Alvaro-Rovira) |
 | Ange Lucas Benoit | [@dreyaaaaaaaaaaaaa](https://github.com/dreyaaaaaaaaaaaaa) |
+| Manuel Alcantud | [@Manu12124](https://github.com/Manu12124) |
 
 ## Estructura del proyecto
 
