@@ -1,62 +1,63 @@
-# Mango
+# Mango · ListaSonora
 
-**ListaSonora** — caso final de Programación con Estructuras Lineales (B3 + B4), Ingeniería Informática, Universidad Europea. Reproductor de música por consola con lista doblemente enlazada, pila, cola y catálogo con búsqueda binaria, todo implementado a mano.
+Trabajo final de **Programación con Estructuras Lineales (PEL)** — 2.º Ingeniería Informática, Universidad Europea.
 
-Equipo: [@marcosdeaza](https://github.com/marcosdeaza) · [@Alvaro-Rovira](https://github.com/Alvaro-Rovira) · [@dreyaaaaaaaaaaaaa](https://github.com/dreyaaaaaaaaaaaaa)
+## Descripción
 
-## Roadmap
+Reproductor de música por consola para una cafetería. Lee un catálogo CSV y un fichero de comandos, y ejecuta cada uno mostrando la salida esperada:
 
-### Fase 0 — Setup
-- [x] Repo creado, equipo con acceso
-- [x] `datos/catalogo_rap.csv` de prueba (Carti, Kendrick, Drake y compañía)
-- [ ] Esqueleto de ficheros: `cancion.py`, `estructuras.py`, `algoritmos.py`, `reproductor.py`, `main.py`
+```
+python main.py catalogo.csv comandos.txt
+```
 
-### Fase 1 — Diseño (entrega B3, semana 1 dic)
-- [ ] TADs: Cancion, ListaReproduccion, Pila, Cola (operaciones + pre/postcondiciones)
-- [ ] Diagramas de punteros: insertar_despues (3 casos), eliminar (4 casos), invertir (3 nodos), encolar/desencolar
-- [ ] Pseudocódigo: insertar_despues, eliminar, invertir, búsqueda binaria recursiva, inserción y mergesort sobre lista
-- [ ] Diseño recursivo D1–D5 (caso base / caso general / profundidad)
-- [ ] Previsión de costes por comando
-- [ ] Plan de pruebas: 12+ casos con comandos y salida esperada a mano
-- [ ] PDF final: `B3_deAza_Rovira_Benoit.pdf` (máx. 5 páginas)
+El catálogo se carga en un `list` de Python ordenado por `id` (con inserción propia). La lista de reproducción es una lista doblemente enlazada implementada a mano (`ListaDoble`). El historial y la pila de deshacer usan una `Pila` enlazada propia. Las peticiones del público usan una `Cola` enlazada propia.
 
-### Fase 2 — Estructuras base
-- [ ] `Nodo`, `ListaDoble` (insertar_final, insertar_despues, insertar_en, eliminar, buscar, indice)
-- [ ] `Pila`, `Cola` enlazadas (nada de `list`/`deque`)
-- [ ] `ordenar_insercion_array` sobre el catálogo + `busqueda_binaria_iter`/`_rec`
-- [ ] Tests unitarios de todos los casos borde (Parte B)
+## Equipo
 
-### Fase 3 — El reproductor
-- [ ] Las 9 reglas del apartado C.1
-- [ ] Los 15 comandos con mensajes exactos (C.2)
-- [ ] `main.py` reproduce el ejemplo del Anexo B carácter a carácter
+| Nombre | GitHub |
+|---|---|
+| Marcos de Aza Riesco | [@marcosdeaza](https://github.com/marcosdeaza) |
+| Álvaro Rovira de las Heras | [@Alvaro-Rovira](https://github.com/Alvaro-Rovira) |
+| Ange Lucas Benoit | [@dreyaaaaaaaaaaaaa](https://github.com/dreyaaaaaaaaaaaaa) |
 
-### Fase 4 — Recursividad, búsqueda y orden
-- [ ] D1 (duracion_total rec/iter), D2 (canciones_de), D3 (invertir), D4 (binaria rec), D5 (mergesort)
-- [ ] `ordenar_insercion` y `ordenar_merge` sobre la lista — estables, reenlazando nodos
+## Estructura del proyecto
 
-### Fase 5 — Eficiencia + informe (entrega B4, semana 21 dic)
-- [ ] `eficiencia/experimentos.py`: secuencial vs binaria, inserción vs mergesort, recursiva vs iterativa, insertar en medio vs `list.insert`
-- [ ] Gráficas reales en `eficiencia/graficas/`
-- [ ] `informe.pdf`: cambios vs B3, costes revisados, experimentos, respuestas D/E/F/G, resultado de pruebas, limitaciones
+```
+Mango/
+├── main.py              # punto de entrada: lee catalogo.csv y comandos.txt
+├── cancion.py           # clase Cancion
+├── estructuras.py       # Nodo, ListaDoble, Pila, Cola
+├── algoritmos.py        # búsquedas y ordenaciones sobre el catálogo
+├── reproductor.py       # Reproductor: estado del programa y los 15 comandos
+├── pruebas/
+│   ├── test_estructuras.py
+│   └── test_algoritmos.py
+├── eficiencia/
+│   └── experimentos.py
+└── datos/
+    ├── catalogo_rap.csv       # catálogo de prueba
+    ├── catalogo_anexoB.csv    # catálogo del Anexo B del enunciado
+    ├── comandos_anexoB.txt    # comandos del Anexo B
+    └── esperada_anexoB.txt    # salida esperada del Anexo B
+```
 
-### Fase 6 — Pulido (lo que lo hace de 10)
-- [ ] Código modular, nombres claros, sin dead code
-- [ ] Cobertura de tests real, no solo el ejemplo del Anexo B
-- [ ] Alguna ampliación opcional si sobra tiempo (ALEATORIO, REPETIR, quicksort...)
-- [ ] Revisar que nada usa `sorted()`, `list.sort()`, `bisect`, `list.index()` ni `in` sobre el catálogo — es 0 automático si se cuela
+## Entregas
 
-## Reglas que no se pueden romper
+| Entrega | Fecha límite | Qué se entrega |
+|---|---|---|
+| B3 | semana del 1 dic 2026 | PDF de diseño previo (máx. 5 páginas) |
+| B4 | 21 dic 2026, 23:59 | ZIP con código, pruebas e informe |
 
-- `ListaDoble`, `Pila`, `Cola`: implementación propia con nodos, nada de `list`/`deque`/`dict` para guardar sus elementos.
-- Catálogo: sí es `list` de Python (el array permitido).
-- Prohibido `sorted()`, `list.sort()`, `bisect`, `list.index()`, `in` sobre el catálogo.
-- Ordenar la lista enlazada = reenlazar nodos, nunca intercambiar datos ni volcar a un array.
-- Módulos permitidos: `sys`, `time`, `random`, `csv`, `unittest`, y solo para gráficas `matplotlib`.
-
-## Ejecutar (cuando haya código)
+## Comprobar el Anexo B
 
 ```bash
-python3 main.py datos/catalogo_rap.csv comandos.txt
+python main.py datos/catalogo_anexoB.csv datos/comandos_anexoB.txt | diff - datos/esperada_anexoB.txt
+```
+
+Sin diferencias = salida correcta.
+
+## Ejecutar los tests
+
+```bash
 python3 -m unittest discover -s pruebas
 ```
