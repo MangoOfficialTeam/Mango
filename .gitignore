@@ -1,7 +1,11 @@
 __pycache__/
 *.pyc
+*.pyo
+.DS_Store
+informe.pdf
+b3/*.pdf
+*.zip
 .venv/
 venv/
-.DS_Store
 *.egg-info/
 .pytest_cache/
