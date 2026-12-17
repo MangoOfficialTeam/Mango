@@ -4,11 +4,7 @@ from cancion import Cancion
 from reproductor import Reproductor
 
 
-def cargar_catalogo(ruta_csv):
-    """
-    Lee el catálogo desde un CSV con separador ';' y cabecera id;titulo;artista;duracion.
-    Devuelve una list de Cancion ordenada por id (orden de lectura del fichero).
-    """
+def cargar_catalogo(ruta_csv):  # lee el CSV y devuelve la lista de canciones
     catalogo = []
     with open(ruta_csv, newline='', encoding='utf-8') as f:
         lector = csv.DictReader(f, delimiter=';')
@@ -17,7 +13,7 @@ def cargar_catalogo(ruta_csv):
     return catalogo
 
 
-def main():
+def main():  # punto de entrada, carga el catalogo y ejecuta los comandos
     if len(sys.argv) != 3:
         print(f"Uso: python {sys.argv[0]} catalogo.csv comandos.txt")
         sys.exit(1)
